@@ -9,11 +9,19 @@ ler = lambda p: json.loads((raiz / p).read_text(encoding='utf-8'))
 erros = []
 
 PARES = [('config/site.config.json', 'site.config')] + [(f'data/{n}.json', n) for n in
-         ['gridmaster-missions', 'mutiroes', 'acs-modulos', 'trilhas', 'social-missions', 'glossario', 'faq', 'transparencia', 'comunidade']] + [
+         ['gridmaster-missions', 'gridmaster-trilhas', 'mutiroes', 'acs-modulos', 'trilhas', 'trilhas-tecnicas', 'abaco-referencia', 'social-missions', 'glossario', 'faq', 'transparencia', 'comunidade']] + [
          ('templates/template-missao.json', 'missao'), ('templates/template-modulo-acs.json', 'acs-modulo')]
+
 for arquivo, schema in PARES:
     for e in Draft202012Validator(ler(f'schemas/{schema}.schema.json')).iter_errors(ler(arquivo)):
         erros.append(f'{arquivo}: {"/".join(map(str, e.path))}: {e.message}')
+
+# Validação mínima de sintaxe para o template de cartucho (sem schema dedicado)
+if (raiz / 'templates/template-cartucho.json').exists():
+    try:
+        ler('templates/template-cartucho.json')
+    except Exception as exc:
+        erros.append(f'templates/template-cartucho.json: JSON inválido ({exc})')
 
 for m in ler('data/mutiroes.json')['mutiroes']:
     if sum(o['valor'] for o in m['orcamento']) != m['meta_financeira']:
