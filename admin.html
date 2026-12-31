@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self';">
   <title>MentoraHub | Painel Admin Offline (Padrão Diamante)</title>
   <style>
     :root {
@@ -44,8 +44,6 @@
       border-radius: 5px;
       font-size: 0.84em;
     }
-
-    /* Header */
     header {
       background: linear-gradient(135deg, #0F172A 0%, #1B2742 100%);
       border: 1px solid var(--border);
@@ -78,8 +76,6 @@
       color: #FDE68A; background: rgba(245, 158, 11, 0.14);
       border-color: rgba(245, 158, 11, 0.35);
     }
-
-    /* Guia Rápido Recolhível */
     details.guide {
       background: rgba(17, 27, 48, 0.85);
       border: 1px solid var(--border);
@@ -109,8 +105,6 @@
     }
     .step-box h3 { font-size: 0.94rem; margin-bottom: 4px; }
     .step-box p { font-size: 0.82rem; color: var(--muted); }
-
-    /* Tabs */
     .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--surface); color: var(--muted);
@@ -125,8 +119,6 @@
       color: #0B1220; border-color: #F59E0B;
       box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
     }
-
-    /* Panels */
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -138,7 +130,6 @@
     .panel.active { display: block; }
     .panel h2 { font-size: 1.2rem; margin-bottom: 6px; letter-spacing: -0.01em; }
     .panel .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-
     .callout {
       background: rgba(59, 130, 246, 0.12);
       border-left: 4px solid var(--blue);
@@ -153,7 +144,6 @@
       border-left-color: var(--amber);
       color: #FEF3C7;
     }
-
     .toolbar {
       display: flex; flex-wrap: wrap; gap: 10px;
       margin-bottom: 18px; padding-bottom: 16px;
@@ -171,7 +161,6 @@
     .btn-gold { background: var(--amber); color: #0B1220; }
     .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid rgba(255,255,255,0.18); }
     .btn-danger { background: rgba(239,68,68,0.18); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.35); }
-
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -187,14 +176,11 @@
     }
     .field input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
     .field textarea { min-height: 70px; resize: vertical; }
-
     .section-title {
       font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.08em; color: var(--amber-light);
       margin: 20px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px;
     }
-
-    /* Toggle Cards */
     .module-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px; margin-bottom: 16px;
@@ -218,8 +204,6 @@
     }
     .switch input:checked + .slider { background: var(--em); }
     .switch input:checked + .slider::before { transform: translateX(22px); }
-
-    /* Item Cards */
     .item-card {
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -287,7 +271,6 @@
       <button class="tab-btn" data-tab="alunos">3. Alunos / Testemunhos</button>
     </div>
 
-    <!-- ABA 0: MÓDULOS & IDENTIDADE (site.config.json) -->
     <section class="panel active" id="panel-config">
       <h2>Módulos do Framework &amp; Identidade (White-Label)</h2>
       <p class="desc">Arquivo editado: <code>config/site.config.json</code>. Ideal para quem fez um <strong>fork</strong> e quer adaptar o MentoraHub para outra escola, ONG ou cidade.</p>
@@ -332,12 +315,11 @@
       <div class="status-msg" id="msg-cfg"></div>
     </section>
 
-    <!-- ABA 1: TRANSPARÊNCIA & DOAÇÕES -->
     <section class="panel" id="panel-transparencia">
       <h2>Transparência &amp; Contadores de Doações</h2>
       <p class="desc">Arquivo editado: <code>data/transparencia.json</code>. Estes indicadores aparecem na seção <strong>Transparência</strong> da página inicial.</p>
       <div class="callout warn">
-        <strong>Atenção à separação:</strong> os contadores abaixo são para <strong>doações em espécie</strong> (alimentos, roupas, livros, medicamentos) e indicadores institucionais — todos 100% personalizáveis (você pode renomear, mudar a unidade, remover ou criar novos). O orçamento financeiro de cada campanha fica separado em <code>data/mutiroes.json</code>.
+        <strong>Atenção à separação:</strong> os contadores abaixo são para <strong>doações em espécie</strong> (alimentos, roupas, livros, medicamentos) e indicadores institucionais, todos 100% personalizáveis (você pode renomear, mudar a unidade, remover ou criar novos). O orçamento financeiro de cada campanha fica separado em <code>data/mutiroes.json</code>.
       </div>
 
       <div class="toolbar">
@@ -363,7 +345,6 @@
       <div class="status-msg" id="msg-transp"></div>
     </section>
 
-    <!-- ABA 2: PROFESSORES -->
     <section class="panel" id="panel-professores">
       <h2>Corpo Docente e Apoiadores</h2>
       <p class="desc">Arquivo editado: <code>data/comunidade.json</code> (compartilhado com a aba de Alunos).</p>
@@ -383,7 +364,6 @@
       <div class="status-msg" id="msg-prof"></div>
     </section>
 
-    <!-- ABA 3: ALUNOS -->
     <section class="panel" id="panel-alunos">
       <h2>Testemunhos de Alunos</h2>
       <p class="desc">Arquivo editado: <code>data/comunidade.json</code> (mesmo arquivo da aba de Professores / Apoiadores).</p>
@@ -401,279 +381,6 @@
     </section>
   </div>
 
-  <script>
-    const $ = id => document.getElementById(id);
-    const showMsg = (id, text) => {
-      const el = $(id);
-      el.textContent = text;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 4000);
-    };
-    const downloadJSON = (obj, filename) => {
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    };
-
-    // Abas
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        $('panel-' + btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    // === ABA 0: CONFIG / MÓDULOS ===
-    const MOD_META = {
-      gridmaster: ['GridMaster', 'Bancada viva, simulador solar e missões com recibo.'],
-      mutiroes: ['Mutirões', 'Orçamento aberto, metas e voluntariado comunitário.'],
-      trilhas: ['Trilhas Técnicas', 'Legislação/Normas, RECON Light e Orçamentos (Edificações e Renováveis).'],
-      acs: ['ACS+', 'Oito protocolos de apoio ao Agente Comunitário de Saúde.'],
-      biblioteca: ['Biblioteca & Glossário', 'Documentação, privacidade (LGPD) e termos técnicos.'],
-      devocional: ['Palavra & Fé', 'App devocional offline com textos bíblicos.']
-    };
-
-    let cfgData = {
-      version: "1.0.0",
-      site: { name: "MentoraHub", tagline: "", description: "", polo: "", city: "", locale: "pt-BR", standardsPack: "pt-BR-abnt-nr", schemaVersion: "1.0.0" },
-      theme: { navy: "#0B1220", "navy-deep": "#0B1220", accent: "#F59E0B", "accent-ink": "#92400E" },
-      links: { githubRepo: "", inscricao: "", comunidade: "" },
-      routes: { gridmaster: "gridmaster/", trilhas: "trilhas/", mutiroes: "mutiroes/", acs: "acs/", biblioteca: "biblioteca/", devocional: "palavra-e-fe/" },
-      modules: { gridmaster: true, trilhas: true, mutiroes: true, acs: true, biblioteca: true, devocional: true },
-      compliance: { zeroPII: true },
-      institucional: { frentes: [], oracaoTitulo: "Oração", oracao: [] }
-    };
-
-    function renderConfig() {
-      const wrap = $('cfg-modules');
-      wrap.innerHTML = '';
-      Object.entries(MOD_META).forEach(([key, [title, desc]]) => {
-        const on = !!(cfgData.modules && cfgData.modules[key]);
-        const card = document.createElement('div');
-        card.className = 'toggle-card' + (on ? '' : ' off');
-        card.innerHTML = `
-          <div><h3>${title}</h3><p>${desc}</p></div>
-          <label class="switch" aria-label="Ativar ${title}">
-            <input type="checkbox" ${on ? 'checked' : ''} data-mod="${key}">
-            <span class="slider"></span>
-          </label>`;
-        card.querySelector('input').addEventListener('change', (e) => {
-          cfgData.modules[key] = e.target.checked;
-          card.classList.toggle('off', !e.target.checked);
-        });
-        wrap.appendChild(card);
-      });
-      $('cfg-name').value = cfgData.site?.name || '';
-      $('cfg-polo').value = cfgData.site?.polo || '';
-      $('cfg-city').value = cfgData.site?.city || '';
-      $('cfg-locale').value = cfgData.site?.locale || 'pt-BR';
-      $('cfg-tagline').value = cfgData.site?.tagline || '';
-      $('cfg-desc').value = cfgData.site?.description || '';
-      $('cfg-github').value = cfgData.links?.githubRepo || '';
-      $('cfg-inscricao').value = cfgData.links?.inscricao || '';
-      $('cfg-comunidade').value = cfgData.links?.comunidade || '';
-      $('cfg-navy').value = cfgData.theme?.navy || '#0B1220';
-      $('cfg-navy-deep').value = cfgData.theme?.['navy-deep'] || '#0B1220';
-      $('cfg-accent').value = cfgData.theme?.accent || '#F59E0B';
-    }
-
-    function syncConfigFromForm() {
-      cfgData.site.name = $('cfg-name').value.trim();
-      cfgData.site.polo = $('cfg-polo').value.trim();
-      cfgData.site.city = $('cfg-city').value.trim();
-      cfgData.site.locale = $('cfg-locale').value.trim() || 'pt-BR';
-      cfgData.site.tagline = $('cfg-tagline').value.trim();
-      cfgData.site.description = $('cfg-desc').value.trim();
-      cfgData.links.githubRepo = $('cfg-github').value.trim();
-      cfgData.links.inscricao = $('cfg-inscricao').value.trim();
-      cfgData.links.comunidade = $('cfg-comunidade').value.trim();
-      cfgData.theme.navy = $('cfg-navy').value;
-      cfgData.theme['navy-deep'] = $('cfg-navy-deep').value;
-      cfgData.theme.accent = $('cfg-accent').value;
-    }
-
-    $('btn-load-cfg-auto').addEventListener('click', async () => {
-      try {
-        const r = await fetch('config/site.config.json', { cache: 'no-cache' });
-        if (!r.ok) throw new Error();
-        cfgData = await r.json();
-        renderConfig();
-        showMsg('msg-cfg', 'site.config.json carregado do site.');
-      } catch {
-        showMsg('msg-cfg', 'Não foi possível carregar automaticamente. Use "Abrir site.config.json".');
-      }
-    });
-    $('file-cfg').addEventListener('change', (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => {
-        try { cfgData = JSON.parse(rd.result); renderConfig(); showMsg('msg-cfg', 'Arquivo carregado.'); }
-        catch { showMsg('msg-cfg', 'JSON inválido.'); }
-      };
-      rd.readAsText(f);
-    });
-    $('btn-download-cfg').addEventListener('click', () => {
-      syncConfigFromForm();
-      downloadJSON(cfgData, 'site.config.json');
-      showMsg('msg-cfg', 'site.config.json baixado! Suba na pasta config/ do GitHub.');
-    });
-
-    // === ABA 1: TRANSPARÊNCIA & DOAÇÕES ===
-    let transpData = {
-      version: "1.0.0",
-      indicadores: [
-        { id: "TR-D1", valor: 0, unidade: "kg", label: "Alimentos arrecadados" },
-        { id: "TR-D2", valor: 0, unidade: "peças", label: "Roupas arrecadadas" },
-        { id: "TR-D3", valor: 0, unidade: "exemplares", label: "Livros arrecadados" },
-        { id: "TR-D4", valor: 0, unidade: "itens", label: "Medicamentos arrecadados" },
-        { id: "TR-M1", valor: 0, unidade: "R$", label: "Custo de infraestrutura do ecossistema" },
-        { id: "TR-M2", valor: 0, unidade: "registros", label: "Dados pessoais armazenados nos JSONs públicos" }
-      ],
-      periodicidade: "Indicadores conferidos a cada publicação",
-      ultima_atualizacao: new Date().toISOString().slice(0, 10),
-      depoimentos: []
-    };
-
-    function renderTransp() {
-      $('tr-data').value = transpData.ultima_atualizacao || '';
-      $('tr-period').value = transpData.periodicidade || '';
-      const wrap = $('tr-indicadores');
-      wrap.innerHTML = '';
-      (transpData.indicadores || []).forEach((ind, idx) => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.innerHTML = `
-          <div class="item-header">
-            <strong>Indicador ${idx + 1} (${ind.id || 'SEM-ID'})</strong>
-            <button type="button" class="btn btn-danger" data-del="${idx}">Remover</button>
-          </div>
-          <div class="grid-3">
-            <div class="field"><label>ID</label><input type="text" value="${ind.id || ''}" data-k="id" data-i="${idx}"></div>
-            <div class="field"><label>Valor</label><input type="number" step="any" value="${ind.valor ?? 0}" data-k="valor" data-i="${idx}"></div>
-            <div class="field"><label>Unidade</label><input type="text" value="${ind.unidade || ''}" placeholder="kg, peças, R$..." data-k="unidade" data-i="${idx}"></div>
-          </div>
-          <div class="field"><label>Rótulo (Label exibido no card)</label><input type="text" value="${ind.label || ''}" data-k="label" data-i="${idx}"></div>`;
-        card.querySelector('[data-del]').addEventListener('click', () => {
-          transpData.indicadores.splice(idx, 1);
-          renderTransp();
-        });
-        card.querySelectorAll('input').forEach(inp => {
-          inp.addEventListener('input', () => {
-            const k = inp.dataset.k;
-            transpData.indicadores[idx][k] = k === 'valor' ? Number(inp.value) : inp.value;
-          });
-        });
-        wrap.appendChild(card);
-      });
-    }
-
-    $('btn-add-ind').addEventListener('click', () => {
-      transpData.indicadores = transpData.indicadores || [];
-      transpData.indicadores.push({ id: `TR-N${transpData.indicadores.length + 1}`, valor: 0, unidade: 'itens', label: 'Novo item de doação' });
-      renderTransp();
-    });
-    $('btn-load-transp-auto').addEventListener('click', async () => {
-      try {
-        const r = await fetch('data/transparencia.json', { cache: 'no-cache' });
-        if (!r.ok) throw new Error();
-        transpData = await r.json();
-        renderTransp();
-        showMsg('msg-transp', 'transparencia.json carregado do site.');
-      } catch {
-        showMsg('msg-transp', 'Não foi possível carregar automaticamente. Use "Abrir transparencia.json".');
-      }
-    });
-    $('file-transp').addEventListener('change', (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => {
-        try { transpData = JSON.parse(rd.result); renderTransp(); showMsg('msg-transp', 'Arquivo carregado.'); }
-        catch { showMsg('msg-transp', 'JSON inválido.'); }
-      };
-      rd.readAsText(f);
-    });
-    $('btn-download-transp').addEventListener('click', () => {
-      transpData.ultima_atualizacao = $('tr-data').value;
-      transpData.periodicidade = $('tr-period').value;
-      downloadJSON(transpData, 'transparencia.json');
-      showMsg('msg-transp', 'transparencia.json baixado! Suba na pasta data/ do GitHub.');
-    });
-
-    // === ABAS 2 & 3: COMUNIDADE ===
-    let comData = { professores: [], alunos: [] };
-    function renderComList(kind, wrapId) {
-      const wrap = $(wrapId);
-      wrap.innerHTML = '';
-      (comData[kind] || []).forEach((p, idx) => {
-        const card = document.createElement('div');
-        card.className = 'item-card' + (p.status === 'ativo' ? '' : ' pendente');
-        card.innerHTML = `
-          <div class="item-header">
-            <strong>${p.nome || 'Sem nome'}</strong>
-            <button type="button" class="btn btn-danger" data-del="${idx}">Remover</button>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Nome</label><input type="text" value="${p.nome || ''}" data-k="nome"></div>
-            <div class="field"><label>Papel / Curso</label><input type="text" value="${p.papel || ''}" data-k="papel"></div>
-            <div class="field"><label>LinkedIn (opcional)</label><input type="url" value="${p.linkedin || ''}" data-k="linkedin"></div>
-            <div class="field"><label>Status</label>
-              <select data-k="status">
-                <option value="ativo" ${p.status === 'ativo' ? 'selected' : ''}>ativo</option>
-                <option value="pendente" ${p.status !== 'ativo' ? 'selected' : ''}>pendente</option>
-              </select>
-            </div>
-          </div>
-          <div class="field"><label>Frase / Depoimento</label><textarea data-k="frase">${p.frase || ''}</textarea></div>`;
-        card.querySelector('[data-del]').addEventListener('click', () => {
-          comData[kind].splice(idx, 1);
-          renderComList(kind, wrapId);
-        });
-        card.querySelectorAll('input, textarea, select').forEach(inp => {
-          inp.addEventListener('input', () => { comData[kind][idx][inp.dataset.k] = inp.value; });
-          inp.addEventListener('change', () => {
-            comData[kind][idx][inp.dataset.k] = inp.value;
-            if (inp.dataset.k === 'status') card.classList.toggle('pendente', inp.value !== 'ativo');
-          });
-        });
-        wrap.appendChild(card);
-      });
-    }
-    const renderCom = () => { renderComList('professores', 'lista-professores'); renderComList('alunos', 'lista-alunos'); };
-    $('btn-add-prof').addEventListener('click', () => { comData.professores.push({ nome: '', papel: '', frase: '', linkedin: '', status: 'pendente' }); renderCom(); });
-    $('btn-add-aluno').addEventListener('click', () => { comData.alunos.push({ nome: '', papel: '', frase: '', linkedin: '', status: 'pendente' }); renderCom(); });
-    $('btn-load-com-auto').addEventListener('click', async () => {
-      try {
-        const r = await fetch('data/comunidade.json', { cache: 'no-cache' });
-        if (!r.ok) throw new Error();
-        comData = await r.json();
-        renderCom();
-        showMsg('msg-prof', 'comunidade.json carregado do site.');
-      } catch {
-        showMsg('msg-prof', 'Não foi possível carregar automaticamente. Use "Abrir comunidade.json".');
-      }
-    });
-    $('file-com').addEventListener('change', (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => {
-        try { comData = JSON.parse(rd.result); renderCom(); showMsg('msg-prof', 'Arquivo carregado.'); }
-        catch { showMsg('msg-prof', 'JSON inválido.'); }
-      };
-      rd.readAsText(f);
-    });
-    const dlCom = () => { downloadJSON(comData, 'comunidade.json'); showMsg('msg-prof', 'comunidade.json baixado!'); showMsg('msg-aluno', 'comunidade.json baixado!'); };
-    $('btn-download-com').addEventListener('click', dlCom);
-    $('btn-download-com-2').addEventListener('click', dlCom);
-
-    // Init
-    renderConfig();
-    renderTransp();
-    renderCom();
-  </script>
+  <script src="js/admin.js"></script>
 </body>
 </html>

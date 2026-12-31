@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Offline: tenta a rede e cai no cache. Não interfere em /palavra-e-fe/ (tem service worker próprio).
-const CACHE = 'mh-v2.0.0';
+const CACHE = 'mh-v7.3.0';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -16,10 +16,12 @@ const ARQUIVOS = [
   'data/faq.json',
   'data/glossario.json',
   'data/gridmaster-missions.json',
+  'data/gridmaster-trilhas.json',
   'data/mutiroes.json',
   'data/social-missions.json',
   'data/transparencia.json',
   'data/trilhas.json',
+  'data/trilhas-tecnicas.json',
   'js/core/ui.js',
   'js/portal.js',
   'gridmaster/app/app.js',
@@ -34,6 +36,7 @@ const ARQUIVOS = [
   'mutiroes/js/regras.js',
   'acs/acs.js',
   'biblioteca/biblioteca.js',
+  'trilhas/trilhas.js',
   'gridmaster/',
   'gridmaster/index.html',
   'mutiroes/',
@@ -41,15 +44,30 @@ const ARQUIVOS = [
   'acs/',
   'acs/index.html',
   'biblioteca/',
-  'biblioteca/index.html'
+  'biblioteca/index.html',
+  'trilhas/',
+  'trilhas/index.html'
 ];
-self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())));
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
-  .then((n) => Promise.all(n.filter((k) => k.startsWith('mh-') && k !== CACHE).map((k) => caches.delete(k))))
-  .then(() => self.clients.claim())));
+
+self.addEventListener('install', (e) => e.waitUntil(
+  caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())
+));
+
+self.addEventListener('activate', (e) => e.waitUntil(
+  caches.keys()
+    .then((n) => Promise.all(n.filter((k) => k.startsWith('mh-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim())
+));
+
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || !u.href.startsWith(self.registration.scope) || u.href.startsWith(self.registration.scope + 'palavra-e-fe/') || u.pathname.endsWith('admin.html')) return;
+  if (
+    e.request.method !== 'GET' ||
+    !u.href.startsWith(self.registration.scope) ||
+    u.href.startsWith(self.registration.scope + 'palavra-e-fe/') ||
+    u.pathname.endsWith('admin.html')
+  ) return;
+
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
