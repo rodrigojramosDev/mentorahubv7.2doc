@@ -4,17 +4,25 @@
 ![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-blue)
 ![Conteúdo: CC BY-SA 4.0](https://img.shields.io/badge/conte%C3%BAdo-CC%20BY--SA%204.0-lightgrey)
 ![Sem login](https://img.shields.io/badge/login-nenhum-green)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-7.2.0-amber)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-7.3.0-amber)
 
 > A técnica edifica a profissão, mas a compaixão revela o propósito.
 
-## O que há de novo na versão 7.2
+## O que há de novo na versão 7.3
 
-* **GridMaster expandido (16 missões × 500 sementes):** inclui `RJ-01` e `NEG-01` com parâmetros dinâmicos (`kwp`, `inclinacao`) e 7 novas missões de fórmulas exatas (`RL-01` a `RL-03`, `OE-01`, `OE-02`, `OR-01` e `OR-02`).
-* **6 Trilhas de Sementes (`data/gridmaster-trilhas.json`):** sequências prontas para Elétrica & Segurança, RECON Light & Circuitos, Solar & Viabilidade, Orçamentos Renováveis, Edificações & Obra e Orçamentos de Edificações.
-* **Montador de Prova / Simulado por URL:** permite ao professor selecionar questões e sementes (`1` a `500`), gerar um link único para compartilhar no WhatsApp ou Google Classroom e receber um bloco único de recibos SHA-256 ao final.
-* **Radar da Turma com conferência de sementes e CSV:** valida se os recibos colados batem com as sementes da prova e exporta `radar-turma-mentorahub.csv` sem dados pessoais (*zero-PII*).
-* **UI/UX e acessibilidade (WCAG 2.2 AA):** zero estilos inline no `gridmaster/app/app.js`, classes BEM usando tokens de `css/tokens.css`, alinhamento vertical global dos cards (`.grid > .card`) e menu responsivo de três traços (`☰`) na casca comum (`js/core/ui.js`).
+- **Governança de dados (JSON Schema Draft 2020-12):** adicionados os schemas dedicados `abaco-referencia.schema.json`, `trilhas-tecnicas.schema.json` e `gridmaster-trilhas.schema.json`, todos integrados ao `scripts/validate.py` junto com a checagem sintática de `templates/template-cartucho.json`.
+- **Segurança (CSP estrita no Painel Admin):** lógica JavaScript de `admin.html` extraída para `js/admin.js`, permitindo `script-src 'self'` sem `'unsafe-inline'`, além da correção do reset CSS (`*`).
+- **Cache offline alinhado:** `sw.js` da raiz atualizado para `mh-v7.3.0` (incluindo as rotas de `trilhas/` e novos JSONs) e `palavra-e-fe/sw.js` atualizado para `pef-shell-v7.3`, mantendo isolamento total entre os dois escopos.
+- **CI/CD corrigido:** `.github/workflows/ci.yml` com indentação YAML ajustada e proteção de shell em `"jsonschema==4.*"`.
+- **Navegação:** rótulo `Palavra & Fé` mantido ativo no menu superior via `js/core/ui.js`.
+
+## O que veio na versão 7.2
+
+- **GridMaster expandido (16 missões × 500 sementes):** inclui `RJ-01` e `NEG-01` com parâmetros dinâmicos (`kwp`, `inclinacao`) e 7 novas missões de fórmulas exatas (`RL-01` a `RL-03`, `OE-01`, `OE-02`, `OR-01` e `OR-02`).
+- **6 Trilhas de Sementes (`data/gridmaster-trilhas.json`):** sequências prontas para Elétrica & Segurança, RECON Light & Circuitos, Solar & Viabilidade, Orçamentos Renováveis, Edificações & Obra e Orçamentos de Edificações.
+- **Montador de Prova / Simulado por URL:** permite ao professor selecionar questões e sementes (`1` a `500`), gerar um link único para compartilhar no WhatsApp ou Google Classroom e receber um bloco único de recibos SHA-256 ao final.
+- **Radar da Turma com conferência de sementes e CSV:** valida se os recibos colados batem com as sementes da prova e exporta `radar-turma-mentorahub.csv` sem dados pessoais (*zero-PII*).
+- **UI/UX e acessibilidade (WCAG 2.2 AA):** zero estilos inline no `gridmaster/app/app.js`, classes BEM usando tokens de `css/tokens.css`, alinhamento vertical global dos cards (`.grid > .card`) e menu responsivo de três traços (`☰`) na casca comum (`js/core/ui.js`).
 
 ## Instale em 3 passos
 
