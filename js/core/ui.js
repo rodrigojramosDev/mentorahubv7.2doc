@@ -64,7 +64,14 @@ export function glossar(alvo) {
   }
 }
 
-const ROTULOS = { gridmaster: 'GridMaster', trilhas: 'Trilhas', mutiroes: 'Mutirões', acs: 'ACS+', biblioteca: 'Biblioteca' };
+const ROTULOS = {
+  gridmaster: 'GridMaster',
+  trilhas: 'Trilhas',
+  mutiroes: 'Mutirões',
+  acs: 'ACS+',
+  devocional: 'Palavra & Fé',
+  biblioteca: 'Biblioteca'
+};
 
 export async function iniciar(pagina) {
   const config = await dados('config/site.config.json');
