@@ -1,0 +1,25 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema==4.*
+      - name: Testes e paridade com a planilha
+        run: npm test
+      - name: Calibrador (500 sementes)
+        run: npm run calibrar
+      - name: Schemas, orçamento e PII
+        run: npm run validar
