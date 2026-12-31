@@ -1,5 +1,5 @@
 /* Palavra & Fé — funcionamento sem internet */
-const SHELL_CACHE = 'pef-shell-v7';
+const SHELL_CACHE = 'pef-shell-v7.3';
 const BIBLE_CACHE = 'pef-biblia-v1'; // o mesmo nome usado no app.js e no busca-worker.js
 const CORE = ['./index.html', './styles.css', './app.js', './data/devocionais.json'];
 const EXTRA = ['./busca-worker.js', './manifest.json', './icon-192.png', './icon-512.png', './hero.jpg'];
