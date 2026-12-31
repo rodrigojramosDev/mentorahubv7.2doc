@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palavra & Fé — Bíblia Completa e Devocional por MentoraHub</title>
+  <meta name="description" content="Bíblia Sagrada Almeida ARC 1911 (66 livros), busca por palavra, devocional diário, planos de 7 dias e caderno de oração. Gratuito, sem cadastro e sem anúncios.">
+  <link rel="canonical" href="https://rodrigojramosdev.github.io/palavra-e-fe/">
+  <meta property="og:title" content="Palavra & Fé — Bíblia e Devocional">
+  <meta property="og:description" content="A Bíblia completa, o devocional do dia com áudio e o seu caderno de oração. Grátis e sem cadastro.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Palavra & Fé">
+  <meta property="og:url" content="https://rodrigojramosdev.github.io/palavra-e-fe/">
+  <meta property="og:image" content="https://rodrigojramosdev.github.io/palavra-e-fe/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bíblia aberta sobre uma mesa, na luz da manhã">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Palavra & Fé","url":"https://rodrigojramosdev.github.io/palavra-e-fe/","applicationCategory":"ReferenceApplication","inLanguage":"pt-BR","isAccessibleForFree":true,"operatingSystem":"Web","description":"Bíblia Almeida ARC 1911, devocional diário, planos de leitura e caderno de oração.","publisher":{"@type":"Organization","name":"MentoraHub","url":"https://sites.google.com/view/mentorahub/"}}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <div class="pagina">
+    <header class="topo">
+      <div class="marca">
+        <img src="./icon-192.png" alt="" width="56" height="56">
+        <div>
+          <h1>Palavra & Fé</h1>
+          <p class="suave">Gratuito, por MentoraHub</p>
+        </div>
+      </div>
+      <div class="ajustes" role="group" aria-label="Ajustes de leitura">
+        <button id="btn-font-down" type="button" class="btn" aria-label="Diminuir letra">A−</button>
+        <button id="btn-font-up" type="button" class="btn" aria-label="Aumentar letra">A+</button>
+        <button id="btn-theme" type="button" class="btn">Tema: Claro</button>
+      </div>
+    </header>
+
+    <nav class="abas" aria-label="Seções do app">
+      <button type="button" class="aba" data-tab="hoje">Hoje</button>
+      <button type="button" class="aba" data-tab="leitor">Bíblia</button>
+      <button type="button" class="aba" data-tab="planos">Planos</button>
+      <button type="button" class="aba" data-tab="favoritos">Oração</button>
+    </nav>
+
+    <main id="conteudo" tabindex="-1">
+      <noscript><p class="cartao">Ative o JavaScript do navegador para usar o app.</p></noscript>
+
+      <!-- HOJE -->
+      <section id="tab-hoje" aria-label="Hoje">
+        <div class="capa">
+          <img src="./hero.jpg" alt="" width="1200" height="675">
+          <div class="capa-texto">
+            <p id="hero-greeting"></p>
+            <p id="hero-date"></p>
+          </div>
+        </div>
+
+        <div class="cartao">
+          <p id="streak-badge" class="selo"></p>
+          <ol id="week" class="semana" aria-label="Últimos 7 dias"></ol>
+          <div class="linha">
+            <button id="btn-continue-reading" type="button" class="btn"></button>
+            <button id="btn-plan-today" type="button" class="btn" hidden></button>
+          </div>
+        </div>
+
+        <article class="cartao">
+          <p id="dev-when" class="suave"></p>
+          <p id="dev-theme" class="selo"></p>
+          <h2 id="dev-title"></h2>
+          <blockquote>
+            <p id="dev-verse" class="escritura"></p>
+            <footer id="dev-ref"></footer>
+          </blockquote>
+          <p id="dev-simple" class="explica" hidden></p>
+          <h3>Aplicação prática</h3>
+          <p id="dev-reflection"></p>
+          <p id="dev-action" class="destaque"></p>
+          <h3>Oração do dia</h3>
+          <p id="dev-prayer"></p>
+          <h3>Declaração de fé</h3>
+          <p id="dev-declaration" class="destaque"></p>
+
+          <div class="acoes">
+            <button id="btn-mark-read" type="button" class="btn primario"></button>
+            <button id="btn-listen-today" type="button" class="btn escuro">Ouvir</button>
+            <a id="btn-wa-today" class="btn whats" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+          </div>
+
+          <details class="mais">
+            <summary>Mais opções</summary>
+            <div class="linha">
+              <button id="btn-card-preview" type="button" class="btn">Criar imagem</button>
+              <button id="btn-fav-today" type="button" class="btn">Salvar</button>
+              <button id="btn-copy-today" type="button" class="btn">Copiar texto</button>
+            </div>
+            <fieldset>
+              <legend>Lembrete diário</legend>
+              <div class="linha">
+                <label for="gcal-time">Horário</label>
+                <select id="gcal-time">
+                  <option value="0600">06:00</option>
+                  <option value="0700" selected>07:00</option>
+                  <option value="0800">08:00</option>
+                  <option value="1200">12:00</option>
+                  <option value="2100">21:00</option>
+                </select>
+                <a id="btn-gcal-habit" class="btn" target="_blank" rel="noopener">Google Agenda</a>
+                <button id="btn-ics" type="button" class="btn">Outra agenda</button>
+              </div>
+            </fieldset>
+          </details>
+
+          <div class="linha entre">
+            <button id="btn-prev-dev" type="button" class="btn">← Anterior</button>
+            <button id="btn-next-dev" type="button" class="btn">Próximo →</button>
+          </div>
+        </article>
+
+        <div class="cartao">
+          <h2>Preciso de uma Palavra agora</h2>
+          <p class="suave">Toque no que você está enfrentando. Toque de novo para ver outra.</p>
+          <div id="mood-pills" class="linha"></div>
+        </div>
+      </section>
+
+      <!-- BÍBLIA -->
+      <section id="tab-leitor" aria-label="Bíblia" hidden>
+        <div class="cartao">
+          <h2>Procurar na Bíblia</h2>
+          <form id="search-form" role="search" class="linha">
+            <label for="search-input" class="oculto">Palavra ou referência</label>
+            <input id="search-input" type="search" placeholder="Ex.: paz, família, João 3:16" enterkeyhint="search" class="cresce">
+            <button type="submit" class="btn escuro">Procurar</button>
+          </form>
+          <p id="search-status" class="suave" role="status"></p>
+          <progress id="search-progress" max="66" value="0" hidden></progress>
+          <ul id="search-results" class="lista"></ul>
+          <button id="btn-more-results" type="button" class="btn" hidden>Mostrar mais</button>
+        </div>
+
+        <div class="cartao">
+          <h2>Ler um capítulo</h2>
+          <p class="suave">Almeida ARC 1911 (domínio público)</p>
+          <div class="seletores">
+            <label>Livro<select id="select-book"></select></label>
+            <label>Capítulo<select id="select-chapter"></select></label>
+            <button id="btn-open-selected" type="button" class="btn escuro">Ler</button>
+          </div>
+          <h3>Atalhos</h3>
+          <div id="featured-passages" class="linha"></div>
+        </div>
+
+        <div id="chapter-reader" class="cartao" hidden>
+          <h2 id="chapter-title" tabindex="-1"></h2>
+          <div class="linha">
+            <button id="btn-listen-chapter" type="button" class="btn escuro">Ouvir</button>
+            <a id="btn-wa-chapter" class="btn whats" target="_blank" rel="noopener">WhatsApp</a>
+            <button id="btn-copy-chapter" type="button" class="btn">Copiar</button>
+          </div>
+          <p class="suave">Toque em um versículo para grifar ou enviar.</p>
+          <p id="chapter-loading" role="status" hidden>Abrindo o capítulo…</p>
+          <div id="chapter-error" hidden>
+            <p>Não foi possível abrir este capítulo. Confira a internet e tente de novo.</p>
+            <button id="btn-retry-chapter" type="button" class="btn escuro">Tentar novamente</button>
+          </div>
+          <div id="chapter-verses" class="escritura"></div>
+          <div class="linha entre">
+            <button id="btn-chap-prev" type="button" class="btn">← Anterior</button>
+            <button id="btn-chap-next" type="button" class="btn">Próximo →</button>
+          </div>
+        </div>
+
+        <details class="cartao">
+          <summary>Ver os 66 livros</summary>
+          <label for="book-search">Nome do livro</label>
+          <input id="book-search" type="search">
+          <div class="linha">
+            <button type="button" class="btn filtro" data-testament="all">Todos</button>
+            <button type="button" class="btn filtro" data-testament="AT">Antigo</button>
+            <button type="button" class="btn filtro" data-testament="NT">Novo</button>
+          </div>
+          <div id="books-grid" class="grade"></div>
+        </details>
+
+        <div class="cartao">
+          <h2>Usar sem internet</h2>
+          <p>Baixe a Bíblia inteira uma vez (cerca de 1,5 MB) e leia onde não houver sinal.</p>
+          <button id="btn-offline" type="button" class="btn">Baixar a Bíblia</button>
+          <p id="offline-status" class="suave" role="status"></p>
+        </div>
+      </section>
+
+      <!-- PLANOS -->
+      <section id="tab-planos" aria-label="Planos de 7 dias" hidden>
+        <div class="cartao">
+          <h2>Planos de 7 dias</h2>
+          <p class="suave">Escolha um tema e siga um dia de cada vez.</p>
+          <div id="plans-list" class="lista"></div>
+        </div>
+        <div id="plan-detail" class="cartao" hidden>
+          <h2 id="plan-detail-title" tabindex="-1"></h2>
+          <p id="plan-detail-desc"></p>
+          <p id="plan-detail-progress" class="selo"></p>
+          <progress id="plan-detail-bar" max="7" value="0" aria-label="Dias concluídos"></progress>
+          <div id="plan-days" class="lista"></div>
+        </div>
+      </section>
+
+      <!-- ORAÇÃO E FAVORITOS -->
+      <section id="tab-favoritos" aria-label="Oração e favoritos" hidden>
+        <div class="cartao">
+          <h2>Caderno de oração</h2>
+          <p class="suave">Anote os pedidos e marque quando Deus responder.</p>
+          <p id="prayer-stats" class="selo"></p>
+          <form id="prayer-form" class="linha">
+            <label for="prayer-input" class="oculto">Novo pedido de oração</label>
+            <input id="prayer-input" type="text" required maxlength="500" placeholder="Ex.: saúde da família" class="cresce">
+            <button type="submit" class="btn escuro">Anotar</button>
+          </form>
+          <ul id="prayers-list" class="lista"></ul>
+        </div>
+        <div class="cartao">
+          <h2>Salvos e grifados</h2>
+          <ul id="favorites-list" class="lista"></ul>
+        </div>
+        <div class="cartao">
+          <h2>Guardar uma cópia</h2>
+          <p>Seus dados ficam só neste aparelho. Baixe uma cópia para não perder.</p>
+          <div class="linha">
+            <button id="btn-export-backup" type="button" class="btn">Baixar cópia</button>
+            <label class="btn arquivo">Restaurar cópia<input id="input-import-backup" type="file" accept=".json,application/json"></label>
+          </div>
+        </div>
+      </section>
+
+      <aside id="mentor-cta" class="cartao convite" hidden>
+        <h2>Gostou de começar o dia na Palavra?</h2>
+        <p>Conheça o MentoraHub, o projeto que mantém o Palavra & Fé.</p>
+        <div class="linha">
+          <a id="mentor-link" class="btn escuro" target="_blank" rel="noopener">Conhecer o MentoraHub</a>
+          <button id="mentor-dismiss" type="button" class="btn">Agora não</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="rodape">
+      <p>Feito por <a id="mentor-footer" target="_blank" rel="noopener">MentoraHub</a>. Bíblia Almeida ARC 1911 (CC0 1.0). Seus dados ficam apenas neste navegador.</p>
+    </footer>
+  </div>
+
+  <dialog id="card-modal" aria-labelledby="card-title">
+    <h2 id="card-title">Imagem para o Status</h2>
+    <img id="card-image" alt="">
+    <div class="linha">
+      <button id="btn-share-card" type="button" class="btn whats">Enviar imagem</button>
+      <button id="btn-download-card-png" type="button" class="btn">Baixar imagem</button>
+      <button id="btn-copy-card-text" type="button" class="btn">Copiar texto</button>
+      <button id="btn-close-card" type="button" class="btn">Fechar</button>
+    </div>
+  </dialog>
+
+  <dialog id="verse-modal" aria-labelledby="verse-title">
+    <h2 id="verse-title"></h2>
+    <p id="verse-text" class="escritura"></p>
+    <div class="linha">
+      <button id="btn-verse-mark" type="button" class="btn primario"></button>
+      <a id="btn-verse-wa" class="btn whats" target="_blank" rel="noopener">WhatsApp</a>
+      <button id="btn-verse-card" type="button" class="btn">Criar imagem</button>
+      <button id="btn-verse-close" type="button" class="btn">Fechar</button>
+    </div>
+  </dialog>
+
+  <div id="toast" hidden>
+    <span id="toast-text" role="status"></span>
+    <button id="toast-undo" type="button" hidden>Desfazer</button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
