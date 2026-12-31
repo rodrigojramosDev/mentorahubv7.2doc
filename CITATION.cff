@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Se usar este software em pesquisa ou ensino, cite-o."
+title: "MentoraHub: ecossistema socioeducativo aberto e white-label"
+type: software
+version: 7.2.0
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/rodrigojramosDev/mentorahub"
+authors:
+  - given-names: "Rodrigo"
+    family-names: "de Jesus Ramos"
+keywords: [edtech, energia solar, ensino técnico, software livre, LGPD]

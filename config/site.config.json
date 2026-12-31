@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "site": {
+    "name": "MentoraHub",
+    "tagline": "A técnica edifica a profissão, mas a compaixão revela o propósito.",
+    "description": "Iniciativa cristã socioeducativa que une acolhimento, formação técnica, ação comunitária e ferramentas digitais abertas e gratuitas.",
+    "polo": "SENAI Tijuca",
+    "city": "Rio de Janeiro, RJ",
+    "locale": "pt-BR",
+    "standardsPack": "pt-BR-abnt-nr",
+    "schemaVersion": "1.0.0"
+  },
+  "theme": {
+    "navy": "#10243d",
+    "navy-deep": "#09182a",
+    "accent": "#e9ad58",
+    "accent-ink": "#7d4f12"
+  },
+  "links": {
+    "githubRepo": "https://github.com/rodrigojramosDev/mentorahub",
+    "inscricao": "https://docs.google.com/forms/d/e/1FAIpQLSdwB9p_MjiJjLoFHAljw25eWkAcmLLsN3IOYWj-DeYJ7OCBgA/viewform",
+    "comunidade": "https://chat.whatsapp.com/JQggvlrWBVrGN7dn16RzKV"
+  },
+  "routes": {
+    "gridmaster": "gridmaster/",
+    "mutiroes": "mutiroes/",
+    "acs": "acs/",
+    "biblioteca": "biblioteca/",
+    "devocional": "palavra-e-fe/",
+    "trilhas": "trilhas/"
+  },
+  "modules": {
+    "gridmaster": true,
+    "mutiroes": true,
+    "acs": true,
+    "biblioteca": true,
+    "devocional": true,
+    "trilhas": true
+  },
+  "compliance": {
+    "zeroPII": true
+  },
+  "institucional": {
+    "frentes": [
+      {
+        "titulo": "Primeiro Degrau da Compaixão",
+        "texto": "Acolhimento e mobilização comunitária, com atenção à dignidade, à segurança e à destinação responsável das doações."
+      },
+      {
+        "titulo": "Formação técnica",
+        "texto": "Conhecimentos em instalações elétricas, energias renováveis e fundamentos técnicos, respeitando normas e limites de atuação."
+      },
+      {
+        "titulo": "Mentoria e propósito",
+        "texto": "Desenvolvimento humano, aprendizado contínuo e fortalecimento de vínculos comunitários."
+      }
+    ],
+    "oracaoTitulo": "Oração",
+    "oracao": [
+      "Senhor Jesus,",
+      "Te entregamos este movimento chamado MentoraHub. Que ele seja farol onde há escuridão, ponte onde há distância e vida onde há morte.",
+      "Que os jovens mais rebeldes sintam Tua presença, que os descrentes percebam Tua verdade e que os corações quebrados sejam restaurados.",
+      "Que sejamos ousados, criativos e amorosos, para mostrar que a fé é invisível aos olhos, mas irresistível ao coração.",
+      "Amém."
+    ]
+  }
+}

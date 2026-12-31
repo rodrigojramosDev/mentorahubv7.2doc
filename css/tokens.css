@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: MIT — Design System Premium MentoraHub */
+:root {
+  color-scheme: light;
+  --navy: #0B1220;
+  --navy2: #111B30;
+  --navy3: #1B2742;
+  --navy-deep: #0B1220;
+
+  --ink: #0F172A;
+  --slate: #334155;
+  --muted: #475569;
+  --subtle: #64748B;
+  --line: #E2E8F0;
+  --line2: #CBD5E1;
+  --paper: #F6F8FB;
+  --bg: #F6F8FB;
+  --white: #FFFFFF;
+
+  --accent: #F59E0B;
+  --accent-ink: #92400E;
+  --amber: #D97706;
+  --amber2: #F59E0B;
+  --amber3: #FBBF24;
+  --amber-l: #FEF3C7;
+  --amber-t: #92400E;
+
+  --ok: #065F46;
+  --ok-bg: #D1FAE5;
+  --em: #059669;
+  --blue: #1D4ED8;
+  --blue-l: #DBEAFE;
+  --blue-t: #1E40AF;
+  --pur: #6D28D9;
+  --pur-l: #EDE9FE;
+  --warn: #92400E;
+  --warn-bg: #FEF3C7;
+  --bad: #7F1D1D;
+  --bad-bg: #FEE2E2;
+
+  --radius: 14px;
+  --radius-lg: 22px;
+  --content: 1160px;
+  --gap: 18px;
+  --sh: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .06);
+  --shl: 0 24px 60px rgba(2, 6, 23, .35);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}

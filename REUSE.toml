@@ -1,0 +1,11 @@
+version = 1
+
+[[annotations]]
+path = ["data/**", "templates/**", "docs/**", "*.md"]
+SPDX-FileCopyrightText = "2026 MentoraHub contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["js/**", "css/**", "gridmaster/**", "mutiroes/**", "acs/**", "biblioteca/**", "scripts/**", "tests/**", "schemas/**", "config/**", ".github/**", "*.html", "sw.js", "package.json", "manifest.webmanifest"]
+SPDX-FileCopyrightText = "2026 MentoraHub contributors"
+SPDX-License-Identifier = "MIT"

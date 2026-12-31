@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="description" content="Ferramentas gratuitas, sem login: treino técnico, mutirões comunitários e apoio ao Agente de Saúde.">
+  <title>MentoraHub | Técnica, ação e propósito</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/portal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="./" aria-label="MentoraHub — início">
+        <i aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        </i>
+        <span>MentoraHub <b>·</b> Ecossistema</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="gridmaster/">GridMaster</a>
+        <a href="mutiroes/">Mutirões</a>
+        <a href="acs/">ACS+</a>
+        <a href="biblioteca/">Biblioteca</a>
+        <a href="palavra-e-fe/">Palavra &amp; Fé</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <span class="kicker">MentoraHub · Piloto SENAI Tijuca · Zero PII</span>
+          <h1 id="nome">MentoraHub</h1>
+          <p id="tagline">A técnica edifica a profissão, mas a compaixão revela o propósito.</p>
+          <p id="descricao" class="sobre"></p>
+          <div class="row" id="participar"></div>
+          <div class="insp" aria-label="Pilares">
+            <span>GridMaster · bancada viva</span>
+            <span>Mutirões · orçamento aberto</span>
+            <span>ACS+ · 8 protocolos SUS</span>
+            <span>100% gratuito · sem login</span>
+          </div>
+        </div>
+        <aside class="rcpt" aria-label="Exemplo de recibo verificável">
+          <div class="top">
+            <span class="badge b-em">Recibo verificável</span>
+            <span class="mono muted" style="margin:0;font-size:.72rem">EXEMPLO · seed 2287</span>
+          </div>
+          <div class="code">GM-K7QD-2287</div>
+          <dl>
+            <dt>Missão</dt><dd>fv-string-queda-01</dd>
+            <dt>Semente</dt><dd>#2287</dd>
+            <dt>Autônomo / guiado</dt><dd>5 / 1</dd>
+            <dt>Dados pessoais</dt><dd>nenhum (Zero PII)</dd>
+          </dl>
+          <p class="hint">No GridMaster, cada missão gera um código SHA-256 no próprio navegador — sem nome, matrícula ou e-mail.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Números do ecossistema">
+      <div class="wrap">
+        <div class="stat"><b>4</b><span>trilhas formativas</span></div>
+        <div class="stat"><b>8</b><span>protocolos ACS+</span></div>
+        <div class="stat"><b>500</b><span>sementes testadas</span></div>
+        <div class="stat"><b>0</b><span>dados pessoais coletados</span></div>
+        <div class="stat"><b>R$ 0</b><span>custo de infraestrutura</span></div>
+      </div>
+    </div>
+
+    <section class="wrap" aria-labelledby="h-mod">
+      <span class="kicker">Comece por aqui</span>
+      <h2 id="h-mod">O que você quer fazer agora?</h2>
+      <div class="grid" id="modulos"></div>
+    </section>
+
+    <section class="wrap" id="trilhas" aria-labelledby="h-tri">
+      <span class="kicker">Jornada do Herói</span>
+      <h2 id="h-tri">As 4 trilhas</h2>
+      <p class="muted">Do chamado ao retorno: Voz, Ponte, Campo e Conselho.</p>
+      <div class="grid" id="lista-trilhas"></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="h-fre">
+      <span class="kicker">Impacto real</span>
+      <h2 id="h-fre">Frentes de atuação</h2>
+      <div class="grid" id="frentes"></div>
+    </section>
+
+    <section class="wrap" id="missoes" aria-labelledby="h-mis">
+      <span class="kicker">Engajamento seguro</span>
+      <h2 id="h-mis">Missões nas redes</h2>
+      <p class="muted">Não publique rostos de menores, endereços nem dados pessoais.</p>
+      <div class="grid" id="lista-missoes"></div>
+    </section>
+
+    <section class="wrap" id="transparencia" aria-labelledby="h-tra">
+      <span class="kicker">Auditoria aberta</span>
+      <h2 id="h-tra">Transparência</h2>
+      <div class="grid" id="indicadores"></div>
+      <p class="muted" id="atualizado" style="margin-top:14px"></p>
+      <div class="grid" id="depoimentos"></div>
+      <div class="grid" id="pessoas"></div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="h-faq">
+      <span class="kicker">Tire suas dúvidas</span>
+      <h2 id="h-faq">Perguntas frequentes</h2>
+      <div id="lista-faq"></div>
+    </section>
+
+    <section class="wrap" id="oracao" aria-labelledby="h-ora">
+      <span class="kicker">Propósito</span>
+      <h2 id="h-ora">Oração</h2>
+      <div class="card" id="texto-oracao"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><b>MentoraHub</b> — Idealizador: Rodrigo de Jesus Ramos · Compaixão, Técnica e Consistência.</div>
+      <div class="f-links">
+        <a href="biblioteca/#privacidade">Privacidade &amp; LGPD</a>
+        <a href="biblioteca/">Biblioteca &amp; Glossário</a>
+        <a href="https://github.com/rodrigojramosDev/mentorahub" target="_blank" rel="noopener">Código no GitHub</a>
+        <a href="https://github.com/rodrigojramosDev/mentorahub/blob/main/HACKATHON.md" target="_blank" rel="noopener">Contribuir (Hackathons)</a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap aviso">Ative o JavaScript para usar as ferramentas. Nenhum dado pessoal é enviado.</p></noscript>
+</body>
+</html>

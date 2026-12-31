@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuração white-label",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "site": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "polo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "standardsPack": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemaVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "tagline",
+        "description",
+        "polo",
+        "city",
+        "locale",
+        "standardsPack",
+        "schemaVersion"
+      ],
+      "additionalProperties": false
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+/$"
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "zeroPII": {
+          "const": true
+        }
+      },
+      "required": [
+        "zeroPII"
+      ],
+      "additionalProperties": false
+    },
+    "institucional": {
+      "type": "object",
+      "properties": {
+        "frentes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "titulo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "titulo",
+              "texto"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "oracaoTitulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oracao": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "frentes",
+        "oracaoTitulo",
+        "oracao"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "site",
+    "theme",
+    "links",
+    "routes",
+    "modules",
+    "compliance",
+    "institucional"
+  ],
+  "additionalProperties": false
+}

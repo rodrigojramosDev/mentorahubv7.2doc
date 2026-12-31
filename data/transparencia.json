@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "indicadores": [
+    {
+      "id": "TR-D1",
+      "valor": 0,
+      "unidade": "kg",
+      "label": "Alimentos arrecadados"
+    },
+    {
+      "id": "TR-D2",
+      "valor": 0,
+      "unidade": "peças",
+      "label": "Roupas arrecadadas"
+    },
+    {
+      "id": "TR-D3",
+      "valor": 0,
+      "unidade": "exemplares",
+      "label": "Livros arrecadados"
+    },
+    {
+      "id": "TR-D4",
+      "valor": 0,
+      "unidade": "itens",
+      "label": "Medicamentos arrecadados"
+    },
+    {
+      "id": "TR-M1",
+      "valor": 0,
+      "unidade": "R$",
+      "label": "Custo de infraestrutura do ecossistema (GitHub Pages + Google Workspace gratuito)"
+    },
+    {
+      "id": "TR-M2",
+      "valor": 0,
+      "unidade": "registros",
+      "label": "Dados pessoais armazenados nos JSONs públicos deste portal"
+    }
+  ],
+  "periodicidade": "Indicadores conferidos a cada publicação",
+  "ultima_atualizacao": "2026-12-30",
+  "depoimentos": [
+    {
+      "id": "DP-01",
+      "perfil": "Estudante · Técnico em Energias Renováveis",
+      "relato": "O GridMaster me fez entender inclinação e perda térmica sem decorar fórmula no susto.",
+      "status": "Aprovado",
+      "verificado": false
+    },
+    {
+      "id": "DP-02",
+      "perfil": "Docente · Polo Validador",
+      "relato": "Colar os recibos no Radar da Turma mostra em segundos onde a turma travou antes da prova.",
+      "status": "Aprovado",
+      "verificado": false
+    }
+  ]
+}

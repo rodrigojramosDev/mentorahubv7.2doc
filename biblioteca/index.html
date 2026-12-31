@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#10243d">
+  <meta name="description" content="Como calculamos, privacidade, normas citadas e glossário.">
+  <title>Biblioteca | MentoraHub</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <script type="module" src="biblioteca.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo"><div class="wrap"><a class="marca" href="../">MentoraHub</a></div></header>
+  <main id="conteudo">
+    <div class="hero"><div class="wrap"><h1>Biblioteca e acervo técnico</h1><p>Os detalhes ficam aqui, para o resto do site continuar simples.</p></div></div>
+    <section class="wrap" id="calculo"><h2>Como calculamos</h2>
+      <details open><summary>Irradiação no telhado</summary><p>Soma de três parcelas em kWh/m²/dia: difusa (GHI), direta (diferença entre GTI e GHI, ajustada por inclinação e direção) e refletida pelo solo (albedo 0,2). O resultado é multiplicado pelo fator de sombra (1; 0,88; 0,65) e nunca fica abaixo de 25% do GHI.</p></details>
+      <details><summary>Eficiência e geração</summary><p>PR = 0,84 − 0,004 por °C acima de 25 − sujeira (0,01; 0,03; 0,07), limitado entre 0,65 e 0,86. Geração mensal = irradiação × kWp × PR × 30,4375.</p></details>
+      <details><summary>Limites do modelo</summary><p>É uma estimativa simplificada para aprendizado. Os fatores mensais são fixos e pensados para o Sul/Sudeste do Brasil. No ângulo ideal, o aproveitamento pode passar um pouco de 100% por causa da parcela do solo. Não use como projeto.</p></details>
+      <details><summary>Recibo verificável</summary><p>O código GM-XXXX-XXXX vem do SHA-256 da própria linha do recibo. Ele acusa erro de digitação ou alteração casual, mas não impede fraude de quem sabe programar. Não vale como certificado oficial.</p></details>
+    </section>
+    <section class="wrap" id="privacidade"><h2>Privacidade e Legal</h2>
+      <details open><summary>LGPD: o que coletamos</summary><p>Estas páginas não pedem nome, CPF, e-mail ou telefone e não usam rastreadores. Os arquivos ficam guardados no seu aparelho para funcionar sem internet. O GitHub, que hospeda o site, registra dados técnicos de acesso. Formulários externos seguem a política de quem os mantém.</p></details>
+      <details><summary>Normas citadas</summary><ul id="normas"></ul><p>As normas são apenas citadas; o texto oficial deve ser consultado na fonte.</p></details>
+      <details><summary>Licenças</summary><p>Código sob MIT. Conteúdo didático sob CC BY-SA 4.0. Nome, marca, imagens e o app Palavra &amp; Fé não estão incluídos.</p></details>
+    </section>
+    <section class="wrap" id="glossario"><h2>Glossário Vivo</h2><label>Buscar termo<input type="search" id="busca"></label><p class="muted" id="contagem" aria-live="polite"></p><div class="grid" id="termos"></div></section>
+  </main>
+  <footer><div class="wrap"><p>MentoraHub · conteúdo educacional.</p></div></footer>
+  <noscript><p class="wrap aviso">Ative o JavaScript para usar as ferramentas. Nenhum dado pessoal é enviado.</p></noscript>
+</body>
+</html>

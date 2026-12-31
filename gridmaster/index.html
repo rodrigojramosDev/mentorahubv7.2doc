@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#10243d">
+  <meta name="description" content="Treino técnico determinístico, com recibo verificável e sem login.">
+  <title>GridMaster | MentoraHub</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <script type="module" src="app/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo"><div class="wrap"><a class="marca" href="../">MentoraHub</a></div></header>
+  <main id="conteudo">
+    <div class="hero"><div class="wrap"><h1>GridMaster</h1><p>Treinos de 3 a 5 minutos. Segurança primeiro, conta depois. Sem login.</p></div></div>
+    <section class="wrap" aria-labelledby="h-mis"><h2 id="h-mis">Escolha uma missão</h2><div class="row" id="filtros" role="group" aria-label="Filtrar por cartucho"></div><p class="muted" id="estado" aria-live="polite"></p><div class="grid" id="missoes"></div></section>
+    <section class="wrap" id="jogo" aria-live="polite" tabindex="-1" hidden></section>
+    <section class="wrap">
+      <details id="simulador"><summary>Simulador solar do telhado (Ábaco Solar)</summary>
+        <p class="muted">Pegue GHI, GTI, OPTA e TEMP em globalsolaratlas.info, na visão por dia.</p>
+        <form id="form-solar" class="grid"></form><div id="resultado-solar" aria-live="polite"></div></details>
+      <details id="radar"><summary>Radar da Turma (professor)</summary>
+        <p class="muted">Cole uma linha de recibo por aluno. Nada sai deste aparelho.</p>
+        <label>Recibos<textarea id="recibos" rows="6" spellcheck="false"></textarea></label>
+        <div class="row"><button type="button" class="btn pri" id="analisar">Analisar turma</button></div><div id="painel" aria-live="polite"></div></details>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>MentoraHub · conteúdo educacional.</p></div></footer>
+  <noscript><p class="wrap aviso">Ative o JavaScript para usar as ferramentas. Nenhum dado pessoal é enviado.</p></noscript>
+</body>
+</html>

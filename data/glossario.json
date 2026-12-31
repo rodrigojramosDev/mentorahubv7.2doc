@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "termos": [
+    {
+      "termo": "GHI",
+      "categoria": "Solar",
+      "explicacao": "Energia do sol que bate numa superfície reta no chão (horizontal).",
+      "onde": "GridMaster · Ábaco Solar"
+    },
+    {
+      "termo": "GTI",
+      "categoria": "Solar",
+      "explicacao": "Energia do sol que bate na placa solar já inclinada.",
+      "onde": "GridMaster · Ábaco Solar"
+    },
+    {
+      "termo": "OPTA",
+      "categoria": "Solar",
+      "explicacao": "Inclinação ideal dos painéis solares para render mais no ano.",
+      "onde": "GridMaster · Ábaco Solar"
+    },
+    {
+      "termo": "PMM",
+      "categoria": "Mutirões",
+      "explicacao": "Código que liga propósito (PF), treino (GM) e mutirão (MT) de ponta a ponta.",
+      "onde": "Mutirões · Check-in"
+    },
+    {
+      "termo": "Zero PII",
+      "categoria": "Legal / LGPD",
+      "explicacao": "Garantia de que nenhum nome, CPF, e-mail ou telefone fica exposto no site.",
+      "onde": "Todo o ecossistema"
+    },
+    {
+      "termo": "NR-10",
+      "categoria": "Segurança",
+      "explicacao": "Norma brasileira de segurança para trabalhar com eletricidade.",
+      "onde": "GridMaster · Mutirões EL"
+    },
+    {
+      "termo": "Peer Instruction",
+      "categoria": "Pedagogia",
+      "explicacao": "Método em que os alunos discutem uma dúvida em duplas antes da resposta final.",
+      "onde": "Radar da Turma"
+    },
+    {
+      "termo": "Matriz CHA",
+      "categoria": "Pedagogia",
+      "explicacao": "Avalia Conhecimento (saber), Habilidade (fazer) e Atitude (segurança/ética).",
+      "onde": "Trilhas · GridMaster"
+    }
+  ]
+}

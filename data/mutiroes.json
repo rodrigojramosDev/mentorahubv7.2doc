@@ -1,0 +1,46 @@
+{
+  "version": "1.1.0",
+  "atualizado_em": "2026-12-30",
+  "mutiroes": [
+    {
+      "codigo": "MT-01",
+      "titulo": "Iluminação Segura — Quadra Comunitária",
+      "local": "Tijuca, Rio de Janeiro - RJ",
+      "status": "em_arrecadacao",
+      "categoria": "Elétrica",
+      "meta_financeira": 1500,
+      "arrecadado": 450,
+      "meta_voluntarios": 6,
+      "voluntarios_certificados": 2,
+      "orcamento": [
+        {
+          "item": "Materiais principais",
+          "valor": 1050
+        },
+        {
+          "item": "EPIs e ferramentas",
+          "valor": 300
+        },
+        {
+          "item": "Logística e alimentação",
+          "valor": 150
+        }
+      ],
+      "cartucho_gridmaster": "eletrica",
+      "codigos_pmm": [
+        "PF-01",
+        "GM-EL-01",
+        "MT-01"
+      ],
+      "pix_chave": "mentorahub@exemplo.com.br",
+      "materiais": [
+        "Cabos 2.5mm",
+        "Refletores LED",
+        "Disjuntores",
+        "Luvas isolantes"
+      ],
+      "url_checkin_pmm": "https://forms.gle/checkin-exemplo",
+      "url_apoio_form": "https://forms.gle/apoio-exemplo"
+    }
+  ]
+}

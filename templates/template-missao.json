@@ -1,0 +1,57 @@
+{
+  "id": "EL-99",
+  "version": "1.0.0",
+  "status": "rascunho_para_revisao_docente",
+  "cartucho": "eletrica",
+  "titulo": "TROQUE: título curto",
+  "pmm": "GM-EL-99",
+  "seguranca": {
+    "pergunta": "Antes de tocar no circuito, qual é o procedimento?",
+    "opcoes": [
+      {
+        "texto": "Desligar, bloquear, sinalizar e testar a ausência de tensão (NR-10)",
+        "erro": null
+      },
+      {
+        "texto": "Desligar só o interruptor da lâmpada",
+        "erro": "seg.sem_desenergizar"
+      },
+      {
+        "texto": "Trabalhar ligado usando fita isolante",
+        "erro": "seg.circuito_energizado"
+      }
+    ]
+  },
+  "enunciado": "Um circuito de {V} V alimenta refletores que somam {P} W (fator de potência 1). Qual é a corrente?",
+  "parametros": {
+    "P": {
+      "min": 300,
+      "max": 2000,
+      "passo": 100
+    },
+    "V": {
+      "min": 127,
+      "max": 220,
+      "passo": 93
+    }
+  },
+  "calculo": "P/V",
+  "unidade": "A",
+  "casas": 1,
+  "distratores": [
+    {
+      "calculo": "V/P",
+      "erro": "mat.inverteu_divisao"
+    },
+    {
+      "calculo": "P*V/1000",
+      "erro": "mat.operacao_errada"
+    },
+    {
+      "calculo": "2*P/V",
+      "erro": "diag.dobrou_carga"
+    }
+  ],
+  "dica": "Potência = tensão × corrente. Isole a corrente.",
+  "perguntaPares": "Por que a mesma potência pede mais corrente em 127 V do que em 220 V?"
+}

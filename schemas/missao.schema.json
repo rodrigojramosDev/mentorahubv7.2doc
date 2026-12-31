@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Missão do GridMaster",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,3}-\\d{2}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "rascunho_para_revisao_docente",
+        "publicada"
+      ]
+    },
+    "cartucho": {
+      "enum": [
+        "eletrica",
+        "hidraulica",
+        "renovaveis",
+        "pintura"
+      ]
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pmm": {
+      "type": "string",
+      "pattern": "^GM-(EL|HI|ER|PI)-\\d{2}$"
+    },
+    "seguranca": {
+      "type": "object",
+      "properties": {
+        "pergunta": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opcoes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "texto": {
+                "type": "string",
+                "minLength": 1
+              },
+              "erro": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^(seg|inst|mat|diag)\\.[a-z0-9_]+$"
+              }
+            },
+            "required": [
+              "texto",
+              "erro"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2
+        }
+      },
+      "required": [
+        "pergunta",
+        "opcoes"
+      ],
+      "additionalProperties": false
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parametros": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "passo": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "min",
+          "max",
+          "passo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "calculo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unidade": {
+      "type": "string",
+      "minLength": 1
+    },
+    "casas": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "distratores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "calculo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "erro": {
+            "type": "string",
+            "pattern": "^(seg|inst|mat|diag)\\.[a-z0-9_]+$"
+          }
+        },
+        "required": [
+          "calculo",
+          "erro"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "dica": {
+      "type": "string",
+      "minLength": 1
+    },
+    "perguntaPares": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solar": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "status",
+    "cartucho",
+    "titulo",
+    "pmm",
+    "seguranca",
+    "enunciado",
+    "parametros",
+    "calculo",
+    "unidade",
+    "casas",
+    "distratores",
+    "dica",
+    "perguntaPares"
+  ],
+  "additionalProperties": false
+}

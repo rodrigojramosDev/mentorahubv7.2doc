@@ -1,0 +1,16 @@
+{
+  "name": "mentorahub-institucional",
+  "version": "7.2.0",
+  "private": true,
+  "description": "MentoraHub: ecossistema socioeducativo estático e white-label.",
+  "scripts": {
+    "test": "node --test",
+    "calibrar": "node scripts/calibrate.mjs",
+    "validar": "python3 scripts/validate.py"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "license": "MIT"
+}

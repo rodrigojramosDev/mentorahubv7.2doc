@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "perguntas": [
+    {
+      "persona": "Estudante",
+      "pergunta": "Preciso criar conta ou pagar para usar o GridMaster?",
+      "resposta": "Não. É gratuito, roda direto no navegador e gera seu recibo local sem pedir e-mail ou CPF.",
+      "link": "gridmaster/"
+    },
+    {
+      "persona": "Professor",
+      "pergunta": "Como acompanho o desempenho da turma sem coletar dados pessoais?",
+      "resposta": "Peça aos alunos a linha completa do recibo (começa com GM-XXXX-XXXX) e cole no Radar da Turma para ver onde a turma travou.",
+      "link": "gridmaster/"
+    },
+    {
+      "persona": "Doador / Parceiro",
+      "pergunta": "Como sei que um mutirão é real e seguro?",
+      "resposta": "Toda campanha passa por revisão humana do Conselho, mostra orçamento aberto e usa código PMM.",
+      "link": "mutiroes/"
+    },
+    {
+      "persona": "Desenvolvedor",
+      "pergunta": "Como minha universidade ou equipe pode contribuir em hackathons?",
+      "resposta": "Faça fork do repositório, escolha um desafio no HACKATHON.md e submeta um Pull Request com os testes passando.",
+      "link": "https://github.com/rodrigojramosDev/mentorahub/blob/main/HACKATHON.md"
+    },
+    {
+      "persona": "Jurídico / Gestão",
+      "pergunta": "As normas ABNT e NR são reproduzidas no site?",
+      "resposta": "Não. O MentoraHub apenas cita as normas para fins educacionais, respeitando direitos autorais.",
+      "link": "biblioteca/#privacidade"
+    }
+  ]
+}

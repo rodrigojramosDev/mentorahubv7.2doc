@@ -1,0 +1,308 @@
+{
+  "version": "1.0.0",
+  "atualizado_em": "2026-12-30",
+  "aviso": "Material educativo. Não substitui consulta, protocolo oficial do Ministério da Saúde nem a orientação da equipe de Saúde da Família.",
+  "emergencia": [
+    {
+      "nome": "SAMU",
+      "numero": "192"
+    },
+    {
+      "nome": "CVV (apoio emocional)",
+      "numero": "188"
+    }
+  ],
+  "dicionarioCores": [
+    {
+      "codigo": "COR-VD",
+      "cor": "Verde",
+      "nivel": "Rotina",
+      "significado": "Situação estável dentro do esperado para a faixa etária/condição.",
+      "conduta": "Manter visita de rotina e reforçar prevenção."
+    },
+    {
+      "codigo": "COR-AM",
+      "cor": "Amarelo",
+      "nivel": "Atenção",
+      "significado": "Exige acompanhamento próximo, lembrete de exame ou adesão.",
+      "conduta": "Reagendar visita e alinhar com enfermeiro(a) da equipe."
+    },
+    {
+      "codigo": "COR-LJ",
+      "cor": "Laranja",
+      "nivel": "Prioridade",
+      "significado": "Sinal de alerta moderado, atraso de vacina/exame ou risco social.",
+      "conduta": "Agendar avaliação breve na UBS."
+    },
+    {
+      "codigo": "COR-VM",
+      "cor": "Vermelho",
+      "nivel": "Urgência",
+      "significado": "Sinal de perigo ou descompensação aguda.",
+      "conduta": "Acionar equipe de saúde/UPA/SAMU imediatamente."
+    },
+    {
+      "codigo": "COR-RX",
+      "cor": "Roxo",
+      "nivel": "Cuidado Especial",
+      "significado": "Situação de vulnerabilidade ou sigilo reforçado (ex.: saúde mental).",
+      "conduta": "Acolhimento humanizado e encaminhamento qualificado."
+    }
+  ],
+  "modulos": [
+    {
+      "id": "ACS-01",
+      "slug": "gestante",
+      "nome": "Gestante e Pré-Natal",
+      "publico": "Gestantes e puérperas",
+      "objetivo": "Apoiar o acompanhamento precoce, consultas, vacinas e sinais de alerta na gestação.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-02",
+      "slug": "hipertensao-diabetes",
+      "nome": "Hipertensão e Diabetes",
+      "publico": "Adultos e idosos crônicos",
+      "objetivo": "Monitorar adesão ao tratamento, consultas periódicas e prevenção de complicações.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-03",
+      "slug": "saude-crianca",
+      "nome": "Saúde da Criança",
+      "publico": "Crianças de 0 a 10 anos",
+      "objetivo": "Acompanhar crescimento, desenvolvimento, vacinação e aleitamento.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-04",
+      "slug": "saude-idoso",
+      "nome": "Saúde do Idoso",
+      "publico": "Pessoas com 60+ anos",
+      "objetivo": "Avaliar autonomia, risco de quedas, polifarmácia e rede de apoio.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-05",
+      "slug": "arboviroses",
+      "nome": "Arboviroses (Dengue/Zika/Chikungunya)",
+      "publico": "Comunidade em geral",
+      "objetivo": "Orientar controle de focos do Aedes, hidratação e sinais de alarme.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-06",
+      "slug": "saude-bucal",
+      "nome": "Saúde Bucal",
+      "publico": "Todas as faixas etárias",
+      "objetivo": "Incentivar higiene oral preventiva e encaminhamento odontológico na UBS.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-07",
+      "slug": "saude-mental",
+      "nome": "Saúde Mental",
+      "publico": "Adolescentes, adultos e idosos",
+      "objetivo": "Promover acolhimento sem estigma, escuta ativa e encaminhamento à RAPS.",
+      "status": "Ativo"
+    },
+    {
+      "id": "ACS-08",
+      "slug": "saude-menstrual",
+      "nome": "Saúde Menstrual",
+      "publico": "Pessoas que menstruam",
+      "objetivo": "Orientar dignidade menstrual, acesso a insumos e identificação de sinais anormais.",
+      "status": "Ativo"
+    }
+  ],
+  "parametrosCiclo": [
+    {
+      "modulo": "ACS-01",
+      "parametro": "Consultas de pré-natal",
+      "periodicidade": "Mensal até 28 sem.; quinzenal 28–36; semanal após",
+      "corAlerta": "Laranja",
+      "observacao": "Incentivar início precoce (antes da 12ª semana)."
+    },
+    {
+      "modulo": "ACS-02",
+      "parametro": "Acompanhamento de PA e glicemia",
+      "periodicidade": "Conforme plano da equipe ESF (mín. semestral)",
+      "corAlerta": "Amarelo",
+      "observacao": "Conferir se receita e exames estão atualizados."
+    },
+    {
+      "modulo": "ACS-03",
+      "parametro": "Caderneta da criança e vacinas",
+      "periodicidade": "Conforme calendário PNI por faixa etária",
+      "corAlerta": "Laranja",
+      "observacao": "Checar atraso vacinal e marcos de desenvolvimento."
+    },
+    {
+      "modulo": "ACS-04",
+      "parametro": "Avaliação multidimensional",
+      "periodicidade": "Anual ou após internação/queda",
+      "corAlerta": "Amarelo",
+      "observacao": "Observar risco de quedas e uso de múltiplos remédios."
+    },
+    {
+      "modulo": "ACS-05",
+      "parametro": "Inspeção de focos domiciliares",
+      "periodicidade": "Periódica / intensificada no verão",
+      "corAlerta": "Amarelo",
+      "observacao": "Orientar remoção de água parada em recipientes."
+    },
+    {
+      "modulo": "ACS-06",
+      "parametro": "Revisão odontológica preventiva",
+      "periodicidade": "Recomendação periódica na UBS",
+      "corAlerta": "Verde",
+      "observacao": "Priorizar gestantes, crianças e diabéticos."
+    },
+    {
+      "modulo": "ACS-07",
+      "parametro": "Acompanhamento de escuta/retorno",
+      "periodicidade": "Conforme plano singular de cuidado",
+      "corAlerta": "Roxo",
+      "observacao": "Garantir sigilo e vínculo de confiança."
+    },
+    {
+      "modulo": "ACS-08",
+      "parametro": "Ciclo e acesso a absorventes",
+      "periodicidade": "Mensal / sob demanda na unidade",
+      "corAlerta": "Amarelo",
+      "observacao": "Orientar sobre o Programa Dignidade Menstrual (SUS)."
+    }
+  ],
+  "examesSUS": [
+    {
+      "modulo": "ACS-01",
+      "exame": "Tipagem sanguínea, hemograma e sorologias",
+      "finalidade": "Acompanhamento seguro do pré-natal.",
+      "observacao": "Solicitado pelo médico ou enfermeiro da UBS."
+    },
+    {
+      "modulo": "ACS-02",
+      "exame": "Glicemia em jejum, HbA1c e perfil lipídico",
+      "finalidade": "Controle de diabetes e risco cardiovascular.",
+      "observacao": "Levar pedido e resultados na consulta."
+    },
+    {
+      "modulo": "ACS-03",
+      "exame": "Teste do pezinho, orelhinha e olhinho",
+      "finalidade": "Triagem neonatal precoce.",
+      "observacao": "Acompanhar se foram realizados na maternidade/UBS."
+    },
+    {
+      "modulo": "ACS-04",
+      "exame": "Avaliação laboratorial de rotina",
+      "finalidade": "Monitoramento de saúde renal, glicemia e vitaminas.",
+      "observacao": "Conforme avaliação clínica individual."
+    },
+    {
+      "modulo": "ACS-05",
+      "exame": "Testagem/avaliação clínica para arboviroses",
+      "finalidade": "Confirmação e manejo de dengue/zika/chikungunya.",
+      "observacao": "Priorizar avaliação médica se houver sinais de alarme."
+    },
+    {
+      "modulo": "ACS-06",
+      "exame": "Exame clínico odontológico na UBS",
+      "finalidade": "Prevenção de cáries e doença periodontal.",
+      "observacao": "Acesso pela equipe de Saúde Bucal."
+    },
+    {
+      "modulo": "ACS-08",
+      "exame": "Avaliação clínica e citopatológico (quando indicado)",
+      "finalidade": "Rastreamento preventivo de saúde da mulher.",
+      "observacao": "Conforme faixa etária e protocolo do Ministério da Saúde."
+    }
+  ],
+  "riscosAutomedicacao": [
+    {
+      "modulo": "ACS-01",
+      "risco": "Uso de remédios ou chás sem orientação",
+      "porque": "Pode afetar o desenvolvimento do bebê ou a pressão materna.",
+      "orientacao": "Orientar a consultar sempre a equipe do pré-natal."
+    },
+    {
+      "modulo": "ACS-02",
+      "risco": "Interromper remédio de pressão/diabetes por conta própria",
+      "porque": "Risco de crise hipertensiva, desmaio ou complicações graves.",
+      "orientacao": "Reforçar adesão e agendar revisão se houver efeito colateral."
+    },
+    {
+      "modulo": "ACS-04",
+      "risco": "Misturar medicamentos ou repetir receita antiga",
+      "porque": "Maior risco de interações, quedas e intoxicação em idosos.",
+      "orientacao": "Levar todas as caixas de remédios na consulta."
+    },
+    {
+      "modulo": "ACS-05",
+      "risco": "Tomar AAS ou anti-inflamatórios na suspeita de dengue",
+      "porque": "Aumenta risco de sangramentos graves.",
+      "orientacao": "Orientar hidratação e procurar avaliação médica imediata."
+    },
+    {
+      "modulo": "ACS-07",
+      "risco": "Suspender psicotrópico abruptamente",
+      "porque": "Pode causar rebote de sintomas e mal-estar intenso.",
+      "orientacao": "Acolher sem julgar e encaminhar para ajuste médico."
+    },
+    {
+      "modulo": "ACS-08",
+      "risco": "Automedicação recorrente para dor menstrual forte",
+      "porque": "Pode mascarar causas tratáveis como endometriose ou infecção.",
+      "orientacao": "Incentivar avaliação médica na unidade."
+    }
+  ],
+  "tarefasACS": [
+    {
+      "modulo": "ACS-01",
+      "tarefa": "Confirmar agendamento da próxima consulta de pré-natal",
+      "cor": "Verde",
+      "dica": "Perguntar se há alguma dúvida ou dificuldade para ir à UBS."
+    },
+    {
+      "modulo": "ACS-02",
+      "tarefa": "Verificar se a pessoa tem medicação suficiente até a próxima consulta",
+      "cor": "Amarelo",
+      "dica": "Elogiar o esforço de manter a rotina e oferecer apoio na marcação."
+    },
+    {
+      "modulo": "ACS-03",
+      "tarefa": "Conferir a caderneta de vacinação com a família",
+      "cor": "Laranja",
+      "dica": "Orientar de forma simples e sem culpar em caso de atraso."
+    },
+    {
+      "modulo": "ACS-04",
+      "tarefa": "Observar iluminação, tapetes soltos e apoio no banheiro",
+      "cor": "Amarelo",
+      "dica": "Conversar sobre pequenas melhorias que evitam quedas."
+    },
+    {
+      "modulo": "ACS-05",
+      "tarefa": "Identificar possíveis criadouros de mosquito com o morador",
+      "cor": "Amarelo",
+      "dica": "Fazer a checagem junto, de forma colaborativa."
+    },
+    {
+      "modulo": "ACS-06",
+      "tarefa": "Orientar sobre escovação e encaminhar para Saúde Bucal se necessário",
+      "cor": "Verde",
+      "dica": "Incluir orientação para toda a família."
+    },
+    {
+      "modulo": "ACS-07",
+      "tarefa": "Realizar escuta acolhedora e informar canais de apoio na UBS/CAPS",
+      "cor": "Roxo",
+      "dica": "Manter sigilo absoluto e respeito à história da pessoa."
+    },
+    {
+      "modulo": "ACS-08",
+      "tarefa": "Informar que quem atende aos critérios do Programa Dignidade Menstrual retira absorventes de graça na Farmácia Popular, com autorização do Meu SUS Digital ou da UBS",
+      "cor": "Amarelo",
+      "dica": "Tratar o tema com naturalidade e respeito."
+    }
+  ]
+}

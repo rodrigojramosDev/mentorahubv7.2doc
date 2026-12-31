@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trilhas",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "trilhas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "etapa": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proposito": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cha": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pares": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rota": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "etapa",
+          "proposito",
+          "cha",
+          "pares",
+          "rota"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "version",
+    "trilhas"
+  ],
+  "additionalProperties": false
+}

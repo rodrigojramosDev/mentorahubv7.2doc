@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "missoes": [
+    {
+      "id": "SM-01",
+      "trilha": "Voz",
+      "canal": "LinkedIn",
+      "titulo": "Primeiro Passo em Público",
+      "acao": "Compartilhar um aprendizado do GridMaster explicando por que segurança vem antes da conta.",
+      "pmm": "PF-01"
+    },
+    {
+      "id": "SM-02",
+      "trilha": "Voz",
+      "canal": "Instagram",
+      "titulo": "Bastidores do Mutirão",
+      "acao": "Publicar foto da equipe ou equipamento (sem expor rosto de menores nem endereço privado).",
+      "pmm": "MT-01"
+    },
+    {
+      "id": "SM-03",
+      "trilha": "Ponte",
+      "canal": "WhatsApp",
+      "titulo": "Convite para Dupla",
+      "acao": "Enviar o link do GridMaster para um colega testar a missão RJ-01 e comparar o recibo.",
+      "pmm": "GM-ER-01"
+    },
+    {
+      "id": "SM-04",
+      "trilha": "Campo",
+      "canal": "LinkedIn",
+      "titulo": "Recibo Verificável",
+      "acao": "Registrar o código GM-XXXX-XXXX da missão concluída sem exibir dados pessoais.",
+      "pmm": "GM-EL-01"
+    }
+  ]
+}

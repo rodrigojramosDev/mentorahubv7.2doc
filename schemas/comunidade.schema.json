@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comunidade (editada pelo admin.html)",
+  "type": "object",
+  "properties": {
+    "professores": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "alunos": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "professores",
+    "alunos"
+  ],
+  "additionalProperties": false
+}

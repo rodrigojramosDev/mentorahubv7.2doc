@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portal ACS+",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "atualizado_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "aviso": {
+      "type": "string",
+      "minLength": 1
+    },
+    "emergencia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "numero": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "nome",
+          "numero"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dicionarioCores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cor": {
+            "enum": [
+              "Verde",
+              "Amarelo",
+              "Laranja",
+              "Vermelho",
+              "Roxo"
+            ]
+          },
+          "nivel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "significado": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conduta": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "codigo",
+          "cor",
+          "nivel",
+          "significado",
+          "conduta"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "modulos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ACS-\\d{2}$"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z-]+$"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publico": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objetivo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "Ativo",
+              "Revisão",
+              "Rascunho"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "nome",
+          "publico",
+          "objetivo",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parametrosCiclo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "modulo": {
+            "type": "string",
+            "pattern": "^ACS-\\d{2}$"
+          },
+          "parametro": {
+            "type": "string",
+            "minLength": 1
+          },
+          "periodicidade": {
+            "type": "string",
+            "minLength": 1
+          },
+          "corAlerta": {
+            "enum": [
+              "Verde",
+              "Amarelo",
+              "Laranja",
+              "Vermelho",
+              "Roxo"
+            ]
+          },
+          "observacao": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "modulo",
+          "parametro",
+          "periodicidade",
+          "corAlerta",
+          "observacao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "examesSUS": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "modulo": {
+            "type": "string",
+            "pattern": "^ACS-\\d{2}$"
+          },
+          "exame": {
+            "type": "string",
+            "minLength": 1
+          },
+          "finalidade": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observacao": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "modulo",
+          "exame",
+          "finalidade",
+          "observacao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "riscosAutomedicacao": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "modulo": {
+            "type": "string",
+            "pattern": "^ACS-\\d{2}$"
+          },
+          "risco": {
+            "type": "string",
+            "minLength": 1
+          },
+          "porque": {
+            "type": "string",
+            "minLength": 1
+          },
+          "orientacao": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "modulo",
+          "risco",
+          "porque",
+          "orientacao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tarefasACS": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "modulo": {
+            "type": "string",
+            "pattern": "^ACS-\\d{2}$"
+          },
+          "tarefa": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cor": {
+            "enum": [
+              "Verde",
+              "Amarelo",
+              "Laranja",
+              "Vermelho",
+              "Roxo"
+            ]
+          },
+          "dica": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "modulo",
+          "tarefa",
+          "cor",
+          "dica"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "atualizado_em",
+    "aviso",
+    "emergencia",
+    "dicionarioCores",
+    "modulos",
+    "parametrosCiclo",
+    "examesSUS",
+    "riscosAutomedicacao",
+    "tarefasACS"
+  ],
+  "additionalProperties": false
+}

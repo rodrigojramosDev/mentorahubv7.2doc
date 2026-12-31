@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "trilhas": [
+    {
+      "id": "TR-01",
+      "nome": "Voz",
+      "etapa": "1. O Chamado",
+      "proposito": "Compartilhar conhecimento com generosidade e despertar vocações.",
+      "cha": "Atitude (A) & Comunicação",
+      "pares": "Relatar um aprendizado ou dúvida inicial para discussão em pares.",
+      "rota": "#trilhas"
+    },
+    {
+      "id": "TR-02",
+      "nome": "Ponte",
+      "etapa": "2. Encontro com o Mentor",
+      "proposito": "Acolher, ouvir e conectar quem sabe com quem quer aprender.",
+      "cha": "Conhecimento (C) & Empatia",
+      "pares": "Perguntas disparadoras em duplas antes de consultar a resposta final.",
+      "rota": "gridmaster/"
+    },
+    {
+      "id": "TR-03",
+      "nome": "Campo",
+      "etapa": "3. A Prova Prática",
+      "proposito": "Servir à comunidade com excelência técnica e segurança inegociável.",
+      "cha": "Habilidade (H) & Atitude (seg.*)",
+      "pares": "Execução em mutirão com certificação prévia e check-in PMM.",
+      "rota": "mutiroes/"
+    },
+    {
+      "id": "TR-04",
+      "nome": "Conselho",
+      "etapa": "4. O Retorno",
+      "proposito": "Zelar pela integridade, transparência e continuidade do ecossistema.",
+      "cha": "Atitude (A) & Governança",
+      "pares": "Revisão humana de propostas, curadoria sem PII e mentoria de novos.",
+      "rota": "mutiroes/"
+    }
+  ]
+}

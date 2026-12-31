@@ -1,0 +1,328 @@
+{
+  "version": "1.0.0",
+  "atualizado_em": "2026-12-30",
+  "aviso": "Conteúdo educacional e de apoio técnico. Sempre consulte a última edição oficial das normas ABNT, NRs do MTE, resoluções da ANEEL e normas RECON da distribuidora antes de executar obra ou emitir ART/TRT.",
+  "trilhas": [
+    {
+      "id": "TT-01",
+      "slug": "legislacao-normas",
+      "categoria": "Normas & Compliance",
+      "curso": "Edificações & Energias Renováveis",
+      "titulo": "Legislação, Normas Técnicas & Segurança",
+      "subtitulo": "Guia estruturado de ABNT, NRs, Lei 14.300/2022 e Resoluções ANEEL para projetos e vistorias.",
+      "carga_estimada": "24h",
+      "nivel": "Essencial → Avançado",
+      "cor": "#3B82F6",
+      "modulos": [
+        {
+          "codigo": "LN-01",
+          "titulo": "ABNT NBR 5410 — Instalações Elétricas de Baixa Tensão",
+          "resumo": "Base obrigatória para qualquer instalação elétrica residencial, comercial ou industrial em BT (até 1.000 V CA / 1.500 V CC).",
+          "topicos": [
+            "Esquemas de aterramento: TN-S, TN-C, TN-C-S, TT e IT e quando aplicar cada um.",
+            "Seções mínimas de condutores (iluminação 1,5 mm², tomadas 2,5 mm²) e critérios de capacidade de condução, queda de tensão e curto-circuito.",
+            "Proteção contra choques elétricos: uso obrigatório de DR (30 mA) em áreas molhadas, externas e tomadas de uso geral.",
+            "Proteção contra surtos (DPS) e coordenação com o quadro de distribuição (QDC).",
+            "Divisão de circuitos independentes para chuveiro, ar-condicionado, cozinha e iluminação."
+          ],
+          "checklist": [
+            "Identificar o esquema de aterramento adotado no projeto.",
+            "Verificar queda de tensão máxima (até 4% nos circuitos terminais).",
+            "Confirmar presença de DR 30 mA e DPS classe II no QDC.",
+            "Conferir identificação de circuitos e diagrama unifilar no interior do quadro."
+          ],
+          "erro_comum": "Misturar neutro e terra (condutor PEN) depois do ponto de separação ou omitir DR em banheiros e cozinhas."
+        },
+        {
+          "codigo": "LN-02",
+          "titulo": "ABNT NBR 16690 & NBR 16274 — Instalações Fotovoltaicas",
+          "resumo": "Requisitos de projeto, segurança CC, comissionamento, inspeção e ensaios de sistemas fotovoltaicos conectados à rede.",
+          "topicos": [
+            "Especificações de cabos solares (dupla isolação, resistência UV) e conectores compatíveis (evitar mistura de marcas).",
+            "Proteção contra sobrecorrente e seccionamento no lado CC (string box ou seccionadora integrada).",
+            "Ensaios obrigatórios de comissionamento: continuidade de aterramento, resistência de isolação, Voc e Isc por string.",
+            "Sinalização de segurança obrigatória (alerta de dupla fonte de alimentação)."
+          ],
+          "checklist": [
+            "Realizar teste de polaridade e Voc de cada string antes de energizar o inversor.",
+            "Fixar etiquetas de advertência no QDC, padrão de entrada e inversor.",
+            "Registrar relatório fotográfico e de medições no dossiê de entrega."
+          ],
+          "erro_comum": "Cravar conectores de fabricantes diferentes na mesma junção CC, gerando aquecimento e risco de arco elétrico."
+        },
+        {
+          "codigo": "LN-03",
+          "titulo": "ABNT NBR 5419 — Proteção contra Descargas Atmosféricas (SPDA)",
+          "resumo": "Gerenciamento de risco e medidas de proteção contra raios em edificações e usinas fotovoltaicas.",
+          "topicos": [
+            "Análise de risco (Parte 2) para definir nível de proteção (NP I a IV).",
+            "Subsistemas de captação, descida e aterramento.",
+            "Equipotencialização de massas metálicas, estruturas de painéis FV e DPS."
+          ],
+          "checklist": [
+            "Verificar se a estrutura metálica dos módulos está equipotencializada.",
+            "Manter distância de segurança ou integrar corretamente ao SPDA existente."
+          ],
+          "erro_comum": "Conectar apenas a moldura de um módulo ao terra e esquecer a continuidade entre trilhos e o barramento de equipotencialização."
+        },
+        {
+          "codigo": "LN-04",
+          "titulo": "NRs de Segurança: NR-10, NR-12 e NR-35",
+          "resumo": "Obrigações legais para trabalho com eletricidade, máquinas/equipamentos e trabalho em altura.",
+          "topicos": [
+            "NR-10: desenergização (5 passos), bloqueio/etiquetagem (LOTO), EPIs classe apropriada, vestimenta retardante à chama e SEP.",
+            "NR-12: segurança em máquinas e equipamentos (proteções fixas/móveis, parada de emergência).",
+            "NR-35: trabalho acima de 2,0 m, análise de risco (AR), permissão de trabalho (PT), cinto paraquedista, talabarte e linha de vida."
+          ],
+          "checklist": [
+            "Emitir Análise de Risco (AR) antes de iniciar serviço em telhado ou quadro energizado.",
+            "Conferir validade dos treinamentos NR-10 e NR-35 da equipe.",
+            "Inspecionar visualmente luvas isolantes, capacete classe B, óculos e talabarte."
+          ],
+          "erro_comum": "Subir em telhado para instalação solar sem ponto de ancoragem homologado ou realizar reaperto em barramento energizado sem autorização."
+        },
+        {
+          "codigo": "LN-05",
+          "titulo": "Lei 14.300/2022 & Resoluções ANEEL 1.000/2021 e 1.059/2023",
+          "resumo": "Marco legal da geração distribuída (GD), regras de compensação de energia (Fio B) e deveres das distribuidoras.",
+          "topicos": [
+            "Conceitos de microgeração (≤ 75 kW) e minigeração distribuída.",
+            "Transição gradual de cobrança do Fio B para novos projetos (GD II) e regras de enquadramento.",
+            "Prazos de vistoria, parecer de acesso (orçamento de conexão) e troca do medidor bidirecional.",
+            "Documentação mínima de solicitação: formulário, diagrama unifilar, ART/TRT, procuração e memorial."
+          ],
+          "checklist": [
+            "Confirmar se a conta de energia e o CPF/CNPJ do titular batem com a procuração.",
+            "Validar potência do inversor frente ao padrão de entrada da unidade consumidora."
+          ],
+          "erro_comum": "Dimensionar inversor acima da capacidade do disjuntor do padrão sem prever pedido de aumento de carga."
+        }
+      ]
+    },
+    {
+      "id": "TT-02",
+      "slug": "recon-light",
+      "categoria": "Concessionária RJ",
+      "curso": "Edificações & Energias Renováveis",
+      "titulo": "RECON Light — Padrão de Entrada BT/MT",
+      "subtitulo": "Guia prático de preparação, dimensionamento e aprovação de padrão de entrada na área de concessão da Light S.A.",
+      "carga_estimada": "18h",
+      "nivel": "Prático / Campo",
+      "cor": "#F59E0B",
+      "modulos": [
+        {
+          "codigo": "RL-01",
+          "titulo": "Categorias de Ligação e Cálculo de Carga",
+          "resumo": "Como classificar a unidade consumidora em monofásica, bifásica ou trifásica conforme a carga instalada.",
+          "topicos": [
+            "Levantamento da carga instalada (iluminação, tomadas, motores, ar-condicionado, chuveiro) com fatores de demanda.",
+            "Critérios típicos de atendimento BT (127/220 V) para residências e pequenos comércios.",
+            "Quando o projeto exige pedido de aumento de carga ou migração para média tensão (MT)."
+          ],
+          "checklist": [
+            "Somar todas as cargas com tensão e potência corretas.",
+            "Verificar se o ramal e o disjuntor geral suportam tanto a demanda quanto a geração FV (se houver)."
+          ],
+          "erro_comum": "Esquecer o fator de potência de motores ou subestimar a potência de múltiplos equipamentos de ar-condicionado."
+        },
+        {
+          "codigo": "RL-02",
+          "titulo": "Ramal de Ligação, Eletroduto e Caixa de Medição",
+          "resumo": "Requisitos físicos de instalação na divisa do terreno para garantir aprovação na primeira vistoria.",
+          "topicos": [
+            "Posicionamento da caixa de medição (fachada ou muro na divisa, voltada para via pública, acesso livre).",
+            "Altura padrão de instalação da caixa e altura mínima do ponto de ancoragem do ramal (travessia de rua/calçada).",
+            "Eletroduto rígido, curva/bengala voltada para baixo, vedação contra entrada de água.",
+            "Caixa de medição homologada pela Light com visor íntegro e espaço para lacre."
+          ],
+          "checklist": [
+            "Conferir se a caixa é modelo homologado e está perfeitamente nivelada e chumbada.",
+            "Garantir livre acesso ao leiturista/vistoriador sem obstáculos ou portão trancado.",
+            "Verificar se há espaço para passagem dos cabos de entrada e saída sem emendas."
+          ],
+          "erro_comum": "Instalar a caixa de medição recuada dentro do terreno atrás de portão fechado ou usar eletroduto corrugado exposto ao tempo."
+        },
+        {
+          "codigo": "RL-03",
+          "titulo": "Disjuntor Geral, Condutores e Aterramento",
+          "resumo": "Proteção, bitolas e hasteamento exigidos no ponto de entrega.",
+          "topicos": [
+            "Seleção do disjuntor termomagnético geral compatível com a categoria de atendimento.",
+            "Identificação de cores dos condutores (fases, neutro azul-claro, proteção verde/verde-amarelo).",
+            "Caixa de inspeção de aterramento, haste cobreada, conector apropriado e ligação ao barramento de neutro."
+          ],
+          "checklist": [
+            "Conferir aperto dos terminais do disjuntor geral.",
+            "Testar continuidade da malha de aterramento e deixar a caixa de inspeção acessível.",
+            "Deixar sobra adequada de condutores dentro da caixa de medição."
+          ],
+          "erro_comum": "Deixar cabo do medidor curto demais ou usar disjuntor com curva/corrente incompatível com a tabela da categoria."
+        },
+        {
+          "codigo": "RL-04",
+          "titulo": "Vistoria, Protocolo e Principais Motivos de Reprovação",
+          "resumo": "Roteiro de pré-vistoria para evitar retrabalho e atrasos na energização.",
+          "topicos": [
+            "Checklist documental: CPF/CNPJ, endereço oficial, número do poste mais próximo, carga declarada e ART/TRT (quando exigido).",
+            "Inspeção fotográfica antes de solicitar a vistoria.",
+            "Como responder a exigências técnicas da Light de forma objetiva."
+          ],
+          "checklist": [
+            "Numeração da casa visível na fachada.",
+            "Poste de referência identificado e livre de vegetação encostando no ramal.",
+            "Sem emendas no cabo do ramal de entrada."
+          ],
+          "erro_comum": "Solicitar vistoria sem numeração visível no imóvel ou com obra civil inacabada obstruindo a entrada da rede."
+        }
+      ]
+    },
+    {
+      "id": "TT-03",
+      "slug": "orcamentos-edificacoes",
+      "categoria": "Orçamentação Premium",
+      "curso": "Técnico em Edificações",
+      "titulo": "Orçamentos Completos — Técnico em Edificações",
+      "subtitulo": "Metodologia padrão diamante: do levantamento de quantitativos à proposta comercial fechada com BDI e cronograma.",
+      "carga_estimada": "30h",
+      "nivel": "Profissional",
+      "cor": "#10B981",
+      "modulos": [
+        {
+          "codigo": "OE-01",
+          "titulo": "Levantamento de Quantitativos (QTO) e Leitura de Projetos",
+          "resumo": "Extração precisa de áreas, volumes, comprimentos e unidades a partir de plantas arquitetônicas, estruturais e complementares.",
+          "topicos": [
+            "Estruturação por etapas de obra (Serviços Preliminares, Infraestrutura, Supraestrutura, Alvenaria, Cobertura, Instalações, Acabamentos e Limpeza).",
+            "Critérios de medição (ex.: descontos de vãos em alvenaria e pintura).",
+            "Planilha de memória de cálculo auditável (fórmula visível, nunca número jogado)."
+          ],
+          "checklist": [
+            "Conferir todas as pranchas e revisões mais recentes antes de levantar quantitativos.",
+            "Separar claramente unidade de medida (m², m³, m, un, vb, kg)."
+          ],
+          "erro_comum": "Esquecer itens invisíveis porém caros, como impermeabilização, bota-fora de entulho, caçambas e andaimes."
+        },
+        {
+          "codigo": "OE-02",
+          "titulo": "Composições de Custos Unitários (SINAPI / Cotações) e Encargos",
+          "resumo": "Como precificar cada serviço combinando materiais, mão de obra com encargos sociais e equipamentos.",
+          "topicos": [
+            "Diferença entre custo unitário (CD) e preço de venda (PV).",
+            "Uso de referências públicas (SINAPI/EMOP-RJ) e no mínimo 3 cotações reais para itens críticos.",
+            "Encargos sociais e trabalhistas sobre a hora de mão de obra (regime desonerado vs. não desonerado)."
+          ],
+          "checklist": [
+            "Registrar data-base da tabela SINAPI/EMOP utilizada.",
+            "Incluir frete, perdas (ex.: 5% a 10% em pisos/revestimentos) e consumíveis."
+          ],
+          "erro_comum": "Usar apenas o salário-base do pedreiro sem incluir encargos sociais, alimentação, transporte e EPI."
+        },
+        {
+          "codigo": "OE-03",
+          "titulo": "Cálculo de BDI, Curva ABC e Cronograma Físico-Financeiro",
+          "resumo": "Fechamento econômico-financeiro profissional para garantir margem real e controle de caixa.",
+          "topicos": [
+            "Componentes do BDI: administração central (AC), seguros/garantias (S+G), risco (R), despesas financeiras (DF), tributos (T) e lucro (L).",
+            "Curva ABC de insumos: focar negociação nos 20% de itens que representam ~80% do custo da obra.",
+            "Cronograma físico-financeiro semanal ou mensal atrelado a marcos de medição e pagamento."
+          ],
+          "checklist": [
+            "Calcular o BDI com fórmula composta (nunca somar percentuais de forma linear).",
+            "Alinhar parcelas de pagamento ao avanço físico real da obra."
+          ],
+          "erro_comum": "Somar impostos + lucro + administração de forma simples e descobrir no fim da obra que a margem virou prejuízo."
+        },
+        {
+          "codigo": "OE-04",
+          "titulo": "Memorial Descritivo e Proposta Comercial Padrão Diamante",
+          "resumo": "Apresentação que transmite autoridade, evita aditivos polêmicos e fecha contratos.",
+          "topicos": [
+            "Escopo incluído e escopo expressamente excluído.",
+            "Validade da proposta (ex.: 10 a 15 dias em função da volatilidade de insumos).",
+            "Garantias legais (ABNT NBR 17170) e condições de reajuste.",
+            "Fluxo de aprovação, assinatura e emissão de ART/TRT."
+          ],
+          "checklist": [
+            "Revisar coerência entre o texto do memorial e a planilha orçamentária.",
+            "Incluir prazo de execução em dias úteis e regras para dias de chuva."
+          ],
+          "erro_comum": "Entregar orçamento apenas com um número final no WhatsApp, sem detalhar o que está incluído e excluído."
+        }
+      ]
+    },
+    {
+      "id": "TT-04",
+      "slug": "orcamentos-renovaveis",
+      "categoria": "Orçamentação Premium",
+      "curso": "Técnico em Sistemas de Energias Renováveis",
+      "titulo": "Orçamentos Completos — Sistemas de Energias Renováveis",
+      "subtitulo": "Do pré-dimensionamento solar à proposta técnico-comercial com BoM, payback, fluxo de caixa e homologação.",
+      "carga_estimada": "30h",
+      "nivel": "Profissional",
+      "cor": "#8B5CF6",
+      "modulos": [
+        {
+          "codigo": "OR-01",
+          "titulo": "Levantamento de Carga, HSP e Pré-Dimensionamento FV",
+          "resumo": "Coleta de dados de consumo, irradiação solar local e cálculo da potência de pico (kWp).",
+          "topicos": [
+            "Análise das últimas 12 faturas de energia (histórico de consumo kWh, tarifa, bandeiras e classe).",
+            "Obtenção do HSP (Horas de Sol Pleno) da localidade (ex.: Global Solar Atlas / CRESESB).",
+            "Aplicação da taxa de desempenho (Performance Ratio / perdas típicas de 18% a 25% por temperatura, sujeira, cabeamento e inversor)."
+          ],
+          "checklist": [
+            "Conferir disponibilidade mínima (30/50/100 kWh) conforme tipo de ligação.",
+            "Avaliar sombreamento de telhado, orientação (Norte no Brasil) e inclinação."
+          ],
+          "erro_comum": "Usar média anual sem considerar meses críticos ou ignorar sombreamento parcial de chaminés, caixas d'água e prédios vizinhos."
+        },
+        {
+          "codigo": "OR-02",
+          "titulo": "BoM (Lista de Materiais), Mão de Obra e Homologação",
+          "resumo": "Composição completa de custos diretos do sistema fotovoltaico.",
+          "topicos": [
+            "Kit gerador: módulos, inversor(es) ou microinversores, estrutura de fixação (telha cerâmica, metálica, fibrocimento ou solo).",
+            "Materiais complementares (BOS): cabos solares, conectores, string box, disjuntores, DPS, aterramento, eletrodutos e caixas.",
+            "Custos de engenharia e serviços: visita técnica, projeto elétrico, ART/TRT, homologação na concessionária, instalação NR-35/NR-10 e frete."
+          ],
+          "checklist": [
+            "Incluir margem de perda/sobra em cabos, eletrodutos e fixadores.",
+            "Orçar adequação de padrão de entrada separadamente caso seja necessária."
+          ],
+          "erro_comum": "Passar preço apenas do 'kit solar' de distribuidora sem incluir BOS, frete, projeto, adequação do padrão e mão de obra."
+        },
+        {
+          "codigo": "OR-03",
+          "titulo": "Viabilidade Econômica: Payback, VPL, TIR e Fio B",
+          "resumo": "Como demonstrar retorno financeiro realista sob as regras da Lei 14.300/2022.",
+          "topicos": [
+            "Economia mensal estimada descontando taxa mínima/demanda e transição do Fio B.",
+            "Cálculo de Payback Simples e Payback Descontado.",
+            "Indicadores de decisão: VPL (Valor Presente Líquido), TIR (Taxa Interna de Retorno) e economia acumulada em 25 anos."
+          ],
+          "checklist": [
+            "Considerar degradação anual dos módulos (ex.: ~0,5% ao ano).",
+            "Prever custo de manutenção/limpeza e eventual troca de inversor no horizonte de 25 anos."
+          ],
+          "erro_comum": "Prometer 'conta de luz zerada' ignorando custo de disponibilidade, iluminação pública e regras de compensação."
+        },
+        {
+          "codigo": "OR-04",
+          "titulo": "Proposta Técnico-Comercial Padrão Diamante",
+          "resumo": "Documento executivo que gera confiança imediata para fechamento residencial ou comercial.",
+          "topicos": [
+            "Resumo executivo em 1 página (potência kWp, geração estimada kWh/mês, investimento, payback).",
+            "Especificações e garantias de performance/fabricação dos equipamentos.",
+            "Cronograma de implantação (Visita → Projeto → Homologação → Instalação → Vistoria → Ativação).",
+            "Condições de pagamento (à vista, parcelado ou financiamento solar) e validade."
+          ],
+          "checklist": [
+            "Anexar gráfico comparativo de geração estimada vs. consumo mensal.",
+            "Deixar claro o que ocorre em caso de necessidade de reforço estrutural no telhado."
+          ],
+          "erro_comum": "Usar termos excessivamente técnicos sem traduzir para o cliente qual é o benefício financeiro, de segurança e de garantia."
+        }
+      ]
+    }
+  ]
+}

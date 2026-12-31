@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "id": "pt-BR-abnt-nr",
+  "locale": "pt-BR",
+  "moeda": "BRL",
+  "normas": [
+    { "codigo": "ABNT NBR 5410", "tema": "Instalações elétricas de baixa tensão" },
+    { "codigo": "NR-10", "tema": "Segurança em instalações e serviços em eletricidade" },
+    { "codigo": "NR-35", "tema": "Trabalho em altura" }
+  ],
+  "aviso": "Conteúdo educacional e simulado. Não substitui projeto, laudo, responsável técnico habilitado nem o texto oficial das normas."
+}

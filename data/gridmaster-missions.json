@@ -1,0 +1,982 @@
+{
+  "version": "1.0.0",
+  "cartuchos": {
+    "eletrica": "Elétrica",
+    "hidraulica": "Hidráulica",
+    "renovaveis": "Energias Renováveis",
+    "pintura": "Pintura e Acabamento"
+  },
+  "taxonomia": {
+    "seg": "Segurança (Atitude)",
+    "inst": "Instalação e equipamento",
+    "mat": "Matemática",
+    "diag": "Diagnóstico"
+  },
+  "missoes": [
+    {
+      "id": "EL-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "eletrica",
+      "titulo": "Corrente do refletor",
+      "pmm": "GM-EL-01",
+      "seguranca": {
+        "pergunta": "Antes de tocar no circuito, qual é o procedimento?",
+        "opcoes": [
+          {
+            "texto": "Desligar, bloquear, sinalizar e testar a ausência de tensão (NR-10)",
+            "erro": null
+          },
+          {
+            "texto": "Desligar só o interruptor da lâmpada",
+            "erro": "seg.sem_desenergizar"
+          },
+          {
+            "texto": "Trabalhar ligado usando fita isolante",
+            "erro": "seg.circuito_energizado"
+          }
+        ]
+      },
+      "enunciado": "Um circuito de {V} V alimenta refletores que somam {P} W (fator de potência 1). Qual é a corrente?",
+      "parametros": {
+        "P": {
+          "min": 300,
+          "max": 2000,
+          "passo": 100
+        },
+        "V": {
+          "min": 127,
+          "max": 220,
+          "passo": 93
+        }
+      },
+      "calculo": "P/V",
+      "unidade": "A",
+      "casas": 1,
+      "distratores": [
+        {
+          "calculo": "V/P",
+          "erro": "mat.inverteu_divisao"
+        },
+        {
+          "calculo": "P*V/1000",
+          "erro": "mat.operacao_errada"
+        },
+        {
+          "calculo": "2*P/V",
+          "erro": "diag.dobrou_carga"
+        }
+      ],
+      "dica": "Potência = tensão × corrente. Isole a corrente.",
+      "perguntaPares": "Por que a mesma potência pede mais corrente em 127 V do que em 220 V?"
+    },
+    {
+      "id": "EL-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "eletrica",
+      "titulo": "Consumo da quadra",
+      "pmm": "GM-EL-01",
+      "seguranca": {
+        "pergunta": "Antes de tocar no circuito, qual é o procedimento?",
+        "opcoes": [
+          {
+            "texto": "Desligar, bloquear, sinalizar e testar a ausência de tensão (NR-10)",
+            "erro": null
+          },
+          {
+            "texto": "Desligar só o interruptor da lâmpada",
+            "erro": "seg.sem_desenergizar"
+          },
+          {
+            "texto": "Trabalhar ligado usando fita isolante",
+            "erro": "seg.circuito_energizado"
+          }
+        ]
+      },
+      "enunciado": "{n} refletores LED de {P} W ficam ligados {h} h por dia durante 30 dias. Qual é o consumo do mês?",
+      "parametros": {
+        "n": {
+          "min": 2,
+          "max": 12,
+          "passo": 1
+        },
+        "P": {
+          "min": 50,
+          "max": 200,
+          "passo": 50
+        },
+        "h": {
+          "min": 2,
+          "max": 8,
+          "passo": 1
+        }
+      },
+      "calculo": "n*P*h*30/1000",
+      "unidade": "kWh",
+      "casas": 1,
+      "distratores": [
+        {
+          "calculo": "n*P*h*30",
+          "erro": "mat.unidade_wh_kwh"
+        },
+        {
+          "calculo": "n*P*h/1000",
+          "erro": "mat.esqueceu_dias"
+        },
+        {
+          "calculo": "P*h*30/1000",
+          "erro": "diag.esqueceu_quantidade"
+        }
+      ],
+      "dica": "Some a potência de todos, multiplique pelas horas e divida por 1000.",
+      "perguntaPares": "O que muda na conta se um refletor ficar aceso durante o dia?"
+    },
+    {
+      "id": "HI-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "hidraulica",
+      "titulo": "Volume da caixa",
+      "pmm": "GM-HI-01",
+      "seguranca": {
+        "pergunta": "Você vai subir no telhado para medir. O que vem primeiro?",
+        "opcoes": [
+          {
+            "texto": "Análise de risco, ancoragem e EPI para trabalho em altura (NR-35), com equipe no apoio",
+            "erro": null
+          },
+          {
+            "texto": "Subir rápido enquanto há sol",
+            "erro": "seg.altura_sem_protecao"
+          },
+          {
+            "texto": "Ir sozinho para não atrapalhar ninguém",
+            "erro": "seg.trabalho_isolado"
+          }
+        ]
+      },
+      "enunciado": "Uma caixa retangular mede {c:2} m × {l:2} m e tem {a:2} m de água. Quantos litros há?",
+      "parametros": {
+        "c": {
+          "min": 1,
+          "max": 3,
+          "passo": 0.25
+        },
+        "l": {
+          "min": 0.75,
+          "max": 2,
+          "passo": 0.25
+        },
+        "a": {
+          "min": 1.2,
+          "max": 1.8,
+          "passo": 0.1
+        }
+      },
+      "calculo": "c*l*a*1000",
+      "unidade": "L",
+      "casas": 0,
+      "distratores": [
+        {
+          "calculo": "c*l*a*100",
+          "erro": "mat.conversao_m3_litro"
+        },
+        {
+          "calculo": "c*l*1000",
+          "erro": "diag.esqueceu_altura"
+        },
+        {
+          "calculo": "c*l*a*10000",
+          "erro": "mat.conversao_m3_litro"
+        }
+      ],
+      "dica": "1 m³ = 1000 litros.",
+      "perguntaPares": "Como conferir o volume sem trena, só com balde e relógio?"
+    },
+    {
+      "id": "HI-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "hidraulica",
+      "titulo": "Tempo de enchimento",
+      "pmm": "GM-HI-01",
+      "seguranca": {
+        "pergunta": "Você vai subir no telhado para medir. O que vem primeiro?",
+        "opcoes": [
+          {
+            "texto": "Análise de risco, ancoragem e EPI para trabalho em altura (NR-35), com equipe no apoio",
+            "erro": null
+          },
+          {
+            "texto": "Subir rápido enquanto há sol",
+            "erro": "seg.altura_sem_protecao"
+          },
+          {
+            "texto": "Ir sozinho para não atrapalhar ninguém",
+            "erro": "seg.trabalho_isolado"
+          }
+        ]
+      },
+      "enunciado": "A vazão é de {q} L/min. Quanto tempo leva para encher um reservatório de {v} L?",
+      "parametros": {
+        "v": {
+          "min": 500,
+          "max": 3000,
+          "passo": 250
+        },
+        "q": {
+          "min": 8,
+          "max": 30,
+          "passo": 2
+        }
+      },
+      "calculo": "v/q",
+      "unidade": "min",
+      "casas": 1,
+      "distratores": [
+        {
+          "calculo": "v/q/60",
+          "erro": "mat.unidade_tempo"
+        },
+        {
+          "calculo": "v*q/1000",
+          "erro": "mat.operacao_errada"
+        },
+        {
+          "calculo": "v/q*2",
+          "erro": "diag.vazao_pela_metade"
+        }
+      ],
+      "dica": "Tempo = volume ÷ vazão.",
+      "perguntaPares": "O que pode fazer a vazão real ser menor que a medida na torneira?"
+    },
+    {
+      "id": "RJ-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "renovaveis",
+      "titulo": "Geração em Araruama",
+      "pmm": "GM-ER-01",
+      "seguranca": {
+        "pergunta": "Você vai subir no telhado para medir. O que vem primeiro?",
+        "opcoes": [
+          {
+            "texto": "Análise de risco, ancoragem e EPI para trabalho em altura (NR-35), com equipe no apoio",
+            "erro": null
+          },
+          {
+            "texto": "Subir rápido enquanto há sol",
+            "erro": "seg.altura_sem_protecao"
+          },
+          {
+            "texto": "Ir sozinho para não atrapalhar ninguém",
+            "erro": "seg.trabalho_isolado"
+          }
+        ]
+      },
+      "enunciado": "Telhado em Araruama, {inclinacao}° ao Norte, sem sombra, {kwp:1} kWp. A irradiação no telhado é {gpoa:2} kWh/m²/dia e o PR é {pr:2}. Qual é a geração mensal estimada (mês médio de 30,4375 dias)? Calcule com os valores sem arredondar.",
+      "parametros": {
+        "kwp": {
+          "min": 3.0,
+          "max": 10.0,
+          "passo": 0.5
+        },
+        "inclinacao": {
+          "min": 10,
+          "max": 30,
+          "passo": 2
+        }
+      },
+      "calculo": "geracaoMensal",
+      "unidade": "kWh/mês",
+      "casas": 0,
+      "distratores": [
+        {
+          "calculo": "gpoa*kwp*30.4375",
+          "erro": "inst.esqueceu_perdas"
+        },
+        {
+          "calculo": "gpoa*kwp*pr",
+          "erro": "mat.esqueceu_dias"
+        },
+        {
+          "calculo": "gpoa*kwp*pr*365.25",
+          "erro": "mat.confundiu_ano_mes"
+        }
+      ],
+      "dica": "Geração = irradiação × kWp × PR × dias.",
+      "perguntaPares": "Por que a placa nunca entrega a potência de etiqueta?",
+      "solar": {
+        "latitude": -22.8728,
+        "ghi": 4.92,
+        "gti": 5.21,
+        "opta": 21,
+        "temp": 24.3,
+        "inclinacao": 15,
+        "azimute": 0,
+        "sombra": "nenhuma",
+        "sujeira": "normal",
+        "kwp": 5,
+        "tarifa": 0.92,
+        "investimento": 22000
+      }
+    },
+    {
+      "id": "ER-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "renovaveis",
+      "titulo": "Quantas placas",
+      "pmm": "GM-ER-01",
+      "seguranca": {
+        "pergunta": "Você vai subir no telhado para medir. O que vem primeiro?",
+        "opcoes": [
+          {
+            "texto": "Análise de risco, ancoragem e EPI para trabalho em altura (NR-35), com equipe no apoio",
+            "erro": null
+          },
+          {
+            "texto": "Subir rápido enquanto há sol",
+            "erro": "seg.altura_sem_protecao"
+          },
+          {
+            "texto": "Ir sozinho para não atrapalhar ninguém",
+            "erro": "seg.trabalho_isolado"
+          }
+        ]
+      },
+      "enunciado": "O sistema precisa de {kwp:1} kWp usando módulos de {wp} Wp. Quantos módulos, no mínimo?",
+      "parametros": {
+        "kwp": {
+          "min": 3.1,
+          "max": 9.9,
+          "passo": 0.4
+        },
+        "wp": {
+          "min": 530,
+          "max": 610,
+          "passo": 20
+        }
+      },
+      "calculo": "ceil(kwp*1000/wp)",
+      "unidade": "módulos",
+      "casas": 0,
+      "distratores": [
+        {
+          "calculo": "ceil(kwp*1000/wp)-1",
+          "erro": "mat.arredondou_para_baixo"
+        },
+        {
+          "calculo": "ceil(kwp*1000/wp)*2",
+          "erro": "diag.dobrou_modulos"
+        },
+        {
+          "calculo": "ceil(kwp*1000/wp)+3",
+          "erro": "diag.margem_excessiva"
+        }
+      ],
+      "dica": "Converta kWp em Wp e arredonde para cima.",
+      "perguntaPares": "O que acontece se a tensão da série passar do limite do inversor?"
+    },
+    {
+      "id": "NEG-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "renovaveis",
+      "titulo": "Sombra no meio do dia",
+      "pmm": "GM-ER-01",
+      "seguranca": {
+        "pergunta": "O telhado tem muita sombra entre 9h e 15h. Qual é a conduta responsável?",
+        "opcoes": [
+          {
+            "texto": "Não instalar antes de eliminar a sombra ou mudar o local das placas",
+            "erro": null
+          },
+          {
+            "texto": "Instalar mesmo assim e prometer a geração cheia",
+            "erro": "seg.promessa_enganosa"
+          },
+          {
+            "texto": "Aumentar a corrente dos cabos para compensar",
+            "erro": "seg.sobrecarga"
+          }
+        ]
+      },
+      "enunciado": "Com muita sombra, a irradiação cai para {gpoa:2} kWh/m²/dia. Com {kwp:1} kWp e PR {pr:2}, qual é a geração mensal estimada (30,4375 dias)? Calcule com os valores sem arredondar.",
+      "parametros": {
+        "kwp": {
+          "min": 3.0,
+          "max": 10.0,
+          "passo": 0.5
+        },
+        "inclinacao": {
+          "min": 10,
+          "max": 30,
+          "passo": 2
+        }
+      },
+      "calculo": "geracaoMensal",
+      "unidade": "kWh/mês",
+      "casas": 0,
+      "distratores": [
+        {
+          "calculo": "geracaoMensal/0.65",
+          "erro": "diag.ignorou_sombra"
+        },
+        {
+          "calculo": "gpoa*kwp*30.4375",
+          "erro": "inst.esqueceu_perdas"
+        },
+        {
+          "calculo": "gpoa*kwp*pr*365.25",
+          "erro": "mat.confundiu_ano_mes"
+        }
+      ],
+      "dica": "A sombra já está na irradiação informada.",
+      "perguntaPares": "Como explicar a um morador que o kit dele não deve ser instalado ali?",
+      "solar": {
+        "latitude": -22.8728,
+        "ghi": 4.92,
+        "gti": 5.21,
+        "opta": 21,
+        "temp": 24.3,
+        "inclinacao": 15,
+        "azimute": 0,
+        "sombra": "muita",
+        "sujeira": "normal",
+        "kwp": 5,
+        "tarifa": 0.92,
+        "investimento": 22000
+      }
+    },
+    {
+      "id": "PI-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "pintura",
+      "titulo": "Área da parede",
+      "pmm": "GM-PI-01",
+      "seguranca": {
+        "pergunta": "Sala fechada e tinta recém-aberta. O que fazer antes de começar?",
+        "opcoes": [
+          {
+            "texto": "Ventilar o ambiente, ler o rótulo/ficha do produto e usar EPI",
+            "erro": null
+          },
+          {
+            "texto": "Fechar portas para a tinta não sujar outras salas",
+            "erro": "seg.sem_ventilacao"
+          },
+          {
+            "texto": "Dispensar proteção porque a tinta é à base de água",
+            "erro": "seg.sem_epi"
+          }
+        ]
+      },
+      "enunciado": "Uma parede de {l:1} m × {h:1} m tem uma porta de {p:1} m². Qual é a área a pintar?",
+      "parametros": {
+        "l": {
+          "min": 3,
+          "max": 8,
+          "passo": 0.5
+        },
+        "h": {
+          "min": 2.4,
+          "max": 3.2,
+          "passo": 0.2
+        },
+        "p": {
+          "min": 1.4,
+          "max": 2.2,
+          "passo": 0.2
+        }
+      },
+      "calculo": "l*h-p",
+      "unidade": "m²",
+      "casas": 2,
+      "distratores": [
+        {
+          "calculo": "l*h",
+          "erro": "diag.esqueceu_vao"
+        },
+        {
+          "calculo": "l*h+p",
+          "erro": "mat.somou_vao"
+        },
+        {
+          "calculo": "2*(l*h-p)",
+          "erro": "diag.contou_duas_paredes"
+        }
+      ],
+      "dica": "Área = largura × altura, menos os vãos.",
+      "perguntaPares": "Quando vale a pena descontar um vão pequeno?"
+    },
+    {
+      "id": "PI-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "pintura",
+      "titulo": "Quantidade de tinta",
+      "pmm": "GM-PI-01",
+      "seguranca": {
+        "pergunta": "Sala fechada e tinta recém-aberta. O que fazer antes de começar?",
+        "opcoes": [
+          {
+            "texto": "Ventilar o ambiente, ler o rótulo/ficha do produto e usar EPI",
+            "erro": null
+          },
+          {
+            "texto": "Fechar portas para a tinta não sujar outras salas",
+            "erro": "seg.sem_ventilacao"
+          },
+          {
+            "texto": "Dispensar proteção porque a tinta é à base de água",
+            "erro": "seg.sem_epi"
+          }
+        ]
+      },
+      "enunciado": "São {a} m², {d} demãos, e o rendimento é de {r} m²/L por demão. Quantos litros?",
+      "parametros": {
+        "a": {
+          "min": 20,
+          "max": 80,
+          "passo": 5
+        },
+        "d": {
+          "min": 2,
+          "max": 3,
+          "passo": 1
+        },
+        "r": {
+          "min": 8,
+          "max": 14,
+          "passo": 2
+        }
+      },
+      "calculo": "a*d/r",
+      "unidade": "L",
+      "casas": 1,
+      "distratores": [
+        {
+          "calculo": "a/r",
+          "erro": "diag.uma_demao_so"
+        },
+        {
+          "calculo": "a*r/d",
+          "erro": "mat.operacao_errada"
+        },
+        {
+          "calculo": "a*d/r/3.6",
+          "erro": "inst.confundiu_litro_galao"
+        }
+      ],
+      "dica": "Some a área de todas as demãos e divida pelo rendimento.",
+      "perguntaPares": "O que faz o rendimento real ser pior que o da lata?"
+    },
+    {
+      "id": "RL-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "eletrica",
+      "titulo": "Queda de tensão em circuito terminal",
+      "pmm": "GM-EL-03",
+      "seguranca": {
+        "pergunta": "Antes de conferir a tensão sob carga no quadro, qual é o cuidado correto?",
+        "opcoes": [
+          {
+            "texto": "Usar EPI adequado (luvas isolantes e óculos) e pontas de prova íntegras",
+            "erro": null
+          },
+          {
+            "texto": "Medir com o dedo para sentir se há aquecimento",
+            "erro": "seg.choque_eletrico"
+          },
+          {
+            "texto": "Desligar o aterramento para evitar leitura falsa",
+            "erro": "seg.removeu_protecao"
+          }
+        ]
+      },
+      "enunciado": "Um circuito terminal alimentado em {V} V apresenta queda de tensão de {dv:1} V até a carga. Qual é a queda de tensão percentual?",
+      "parametros": {
+        "V": {
+          "min": 127,
+          "max": 220,
+          "passo": 93
+        },
+        "dv": {
+          "min": 2.0,
+          "max": 12.0,
+          "passo": 0.5
+        }
+      },
+      "calculo": "(dv/V)*100",
+      "unidade": "%",
+      "casas": 2,
+      "distratores": [
+        {
+          "calculo": "dv/V",
+          "erro": "mat.esqueceu_percentual"
+        },
+        {
+          "calculo": "(V/dv)",
+          "erro": "mat.inverteu_razao"
+        },
+        {
+          "calculo": "(dv/(V*2))*100",
+          "erro": "inst.fator_errado"
+        }
+      ],
+      "dica": "Queda percentual = (queda em volts ÷ tensão nominal) × 100.",
+      "perguntaPares": "Por que a NBR 5410 limita a queda de tensão em circuitos terminais?"
+    },
+    {
+      "id": "RL-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "eletrica",
+      "titulo": "Demanda ativa estimada",
+      "pmm": "GM-EL-04",
+      "seguranca": {
+        "pergunta": "Ao levantar cargas em uma residência com quadro antigo, o que deve ser verificado primeiro?",
+        "opcoes": [
+          {
+            "texto": "Estado dos condutores, conexões e proteção contra sobrecorrente",
+            "erro": null
+          },
+          {
+            "texto": "Trocar todos os disjuntores por modelos de maior corrente sem checar os cabos",
+            "erro": "seg.sobrecarga"
+          },
+          {
+            "texto": "Ligar todos os equipamentos ao mesmo tempo para testar se o fio aguenta",
+            "erro": "seg.teste_inseguro"
+          }
+        ]
+      },
+      "enunciado": "Uma instalação possui potência instalada de {P:1} kW com fator de demanda de {fd:2}. Qual é a demanda estimada em kW?",
+      "parametros": {
+        "P": {
+          "min": 6.0,
+          "max": 30.0,
+          "passo": 1.5
+        },
+        "fd": {
+          "min": 0.45,
+          "max": 0.85,
+          "passo": 0.05
+        }
+      },
+      "calculo": "P*fd",
+      "unidade": "kW",
+      "casas": 2,
+      "distratores": [
+        {
+          "calculo": "P/fd",
+          "erro": "mat.inverteu_operacao"
+        },
+        {
+          "calculo": "P*(1-fd)",
+          "erro": "mat.usou_complemento"
+        },
+        {
+          "calculo": "P+fd",
+          "erro": "mat.somou_em_vez_de_multiplicar"
+        }
+      ],
+      "dica": "Demanda = potência instalada × fator de demanda.",
+      "perguntaPares": "Por que nem todas as cargas de uma casa funcionam simultaneamente?"
+    },
+    {
+      "id": "RL-03",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "eletrica",
+      "titulo": "Corrente de projeto monofásica",
+      "pmm": "GM-EL-05",
+      "seguranca": {
+        "pergunta": "Para escolher a seção do cabo e o disjuntor de um circuito novo, qual princípio de segurança vale?",
+        "opcoes": [
+          {
+            "texto": "A corrente do disjuntor deve proteger o cabo contra sobrecarga",
+            "erro": null
+          },
+          {
+            "texto": "Escolher o maior disjuntor disponível para nunca desarmar",
+            "erro": "seg.sobrecarga"
+          },
+          {
+            "texto": "Usar qualquer fio que couber no eletroduto",
+            "erro": "seg.subdimensionamento"
+          }
+        ]
+      },
+      "enunciado": "Um equipamento monofásico de {P} W é ligado em {V} V com fator de potência {fp:2}. Qual é a corrente de projeto estimada?",
+      "parametros": {
+        "P": {
+          "min": 1000,
+          "max": 5500,
+          "passo": 250
+        },
+        "V": {
+          "min": 127,
+          "max": 220,
+          "passo": 93
+        },
+        "fp": {
+          "min": 0.8,
+          "max": 1.0,
+          "passo": 0.05
+        }
+      },
+      "calculo": "P/(V*fp)",
+      "unidade": "A",
+      "casas": 2,
+      "distratores": [
+        {
+          "calculo": "P/V",
+          "erro": "inst.ignorou_fp"
+        },
+        {
+          "calculo": "(P*fp)/V",
+          "erro": "mat.inverteu_fp"
+        },
+        {
+          "calculo": "P/(V*fp*1.732)",
+          "erro": "inst.confundiu_trifasico"
+        }
+      ],
+      "dica": "I = P ÷ (V × fator de potência).",
+      "perguntaPares": "O que acontece com a corrente quando o fator de potência diminui?"
+    },
+    {
+      "id": "OE-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "pintura",
+      "titulo": "Preço de venda com BDI simples",
+      "pmm": "GM-OE-01",
+      "seguranca": {
+        "pergunta": "Antes de fechar o orçamento e iniciar o serviço na obra, qual conduta é correta?",
+        "opcoes": [
+          {
+            "texto": "Incluir custos de EPI, sinalização e descarte correto no orçamento",
+            "erro": null
+          },
+          {
+            "texto": "Cortar EPI do orçamento para ficar mais barato",
+            "erro": "seg.sem_epi"
+          },
+          {
+            "texto": "Misturar verba de material com pagamento sem registrar",
+            "erro": "diag.sem_registro"
+          }
+        ]
+      },
+      "enunciado": "Um serviço tem custo direto de R$ {cd} e BDI de {bdi}%. Qual é o preço de venda estimado (custo direto × (1 + BDI/100))?",
+      "parametros": {
+        "cd": {
+          "min": 2000,
+          "max": 15000,
+          "passo": 500
+        },
+        "bdi": {
+          "min": 15,
+          "max": 35,
+          "passo": 2
+        }
+      },
+      "calculo": "cd*(1+bdi/100)",
+      "unidade": "R$",
+      "casas": 2,
+      "distratores": [
+        {
+          "calculo": "cd*(bdi/100)",
+          "erro": "mat.so_valor_bdi"
+        },
+        {
+          "calculo": "cd/(1-bdi/100)",
+          "erro": "mat.confundiu_margem"
+        },
+        {
+          "calculo": "cd+bdi",
+          "erro": "mat.somou_percentual"
+        }
+      ],
+      "dica": "Preço = Custo Direto × (1 + BDI ÷ 100).",
+      "perguntaPares": "Qual é a diferença entre custo direto e despesas indiretas em uma obra?"
+    },
+    {
+      "id": "OE-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "pintura",
+      "titulo": "Volume de argamassa com perda",
+      "pmm": "GM-OE-02",
+      "seguranca": {
+        "pergunta": "Ao preparar argamassa no canteiro, qual é a proteção mínima recomendada?",
+        "opcoes": [
+          {
+            "texto": "Usar luvas impermeáveis, óculos de proteção e máscara para pó",
+            "erro": null
+          },
+          {
+            "texto": "Misturar cimento seco de chinelo e sem proteção ocular",
+            "erro": "seg.sem_epi"
+          },
+          {
+            "texto": "Lavar o excesso de cimento direto no bueiro da rua",
+            "erro": "seg.descarte_irregular"
+          }
+        ]
+      },
+      "enunciado": "Uma laje precisa de {vol:2} m³ de argamassa, considerando {perda}% de perda técnica. Qual volume total deve ser previsto?",
+      "parametros": {
+        "vol": {
+          "min": 1.0,
+          "max": 8.0,
+          "passo": 0.5
+        },
+        "perda": {
+          "min": 5,
+          "max": 20,
+          "passo": 5
+        }
+      },
+      "calculo": "vol*(1+perda/100)",
+      "unidade": "m³",
+      "casas": 2,
+      "distratores": [
+        {
+          "calculo": "vol*(perda/100)",
+          "erro": "mat.so_perda"
+        },
+        {
+          "calculo": "vol*(1-perda/100)",
+          "erro": "mat.subtraiu_perda"
+        },
+        {
+          "calculo": "vol+perda",
+          "erro": "mat.somou_percentual"
+        }
+      ],
+      "dica": "Volume total = volume líquido × (1 + perda ÷ 100).",
+      "perguntaPares": "Por que estimar perdas realistas evita paralisações no meio da obra?"
+    },
+    {
+      "id": "OR-01",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "renovaveis",
+      "titulo": "Payback simples do sistema FV",
+      "pmm": "GM-OR-01",
+      "seguranca": {
+        "pergunta": "Ao apresentar o retorno financeiro ao cliente, qual postura técnica é correta?",
+        "opcoes": [
+          {
+            "texto": "Explicar que o payback é uma estimativa sujeita a tarifa, geração e manutenção",
+            "erro": null
+          },
+          {
+            "texto": "Garantir que a conta de luz será exatamente zero todos os meses",
+            "erro": "seg.promessa_enganosa"
+          },
+          {
+            "texto": "Esconder o custo de disponibilidade da concessionária",
+            "erro": "diag.omitiu_custo"
+          }
+        ]
+      },
+      "enunciado": "Um sistema fotovoltaico custa R$ {inv} e gera economia média líquida de R$ {econ} por mês. Qual é o payback simples em anos?",
+      "parametros": {
+        "inv": {
+          "min": 12000,
+          "max": 48000,
+          "passo": 2000
+        },
+        "econ": {
+          "min": 300,
+          "max": 1200,
+          "passo": 50
+        }
+      },
+      "calculo": "inv/(econ*12)",
+      "unidade": "anos",
+      "casas": 1,
+      "distratores": [
+        {
+          "calculo": "inv/econ",
+          "erro": "mat.confundiu_mes_ano"
+        },
+        {
+          "calculo": "(econ*12)/inv",
+          "erro": "mat.inverteu_razao"
+        },
+        {
+          "calculo": "inv/(econ*10)",
+          "erro": "mat.fator_errado"
+        }
+      ],
+      "dica": "Payback (anos) = investimento ÷ (economia mensal × 12).",
+      "perguntaPares": "Por que o payback simples não substitui uma análise de fluxo de caixa?"
+    },
+    {
+      "id": "OR-02",
+      "version": "1.0.0",
+      "status": "rascunho_para_revisao_docente",
+      "cartucho": "renovaveis",
+      "titulo": "Área mínima de telhado FV",
+      "pmm": "GM-OR-02",
+      "seguranca": {
+        "pergunta": "Antes de distribuir os módulos sobre o telhado, o que deve ser avaliado?",
+        "opcoes": [
+          {
+            "texto": "Capacidade estrutural do telhado, pontos de fixação e áreas de circulação",
+            "erro": null
+          },
+          {
+            "texto": "Cobrir 100% da telha até a borda sem espaço para manutenção",
+            "erro": "seg.sem_recuo"
+          },
+          {
+            "texto": "Instalar mesmo com telhas trincadas ou madeiramento podre",
+            "erro": "seg.risco_estrutural"
+          }
+        ]
+      },
+      "enunciado": "Um arranjo fotovoltaico terá {n} módulos, cada um com {area:2} m² de área. Sem contar corredores, qual é a área mínima ocupada?",
+      "parametros": {
+        "n": {
+          "min": 4,
+          "max": 24,
+          "passo": 1
+        },
+        "area": {
+          "min": 2.1,
+          "max": 2.7,
+          "passo": 0.1
+        }
+      },
+      "calculo": "n*area",
+      "unidade": "m²",
+      "casas": 1,
+      "distratores": [
+        {
+          "calculo": "n+area",
+          "erro": "mat.somou_em_vez_de_multiplicar"
+        },
+        {
+          "calculo": "n/area",
+          "erro": "mat.inverteu_operacao"
+        },
+        {
+          "calculo": "n*area*0.5",
+          "erro": "mat.fator_errado"
+        }
+      ],
+      "dica": "Área mínima = número de módulos × área de cada módulo.",
+      "perguntaPares": "Por que sempre reservamos uma margem extra além da área exata das placas?"
+    }
+  ]
+}

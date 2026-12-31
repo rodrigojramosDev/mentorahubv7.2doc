@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Módulo ACS+",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ACS-\\d{2}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z-]+$"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publico": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objetivo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "Ativo",
+        "Revisão",
+        "Rascunho"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "nome",
+    "publico",
+    "objetivo",
+    "status"
+  ],
+  "additionalProperties": false
+}

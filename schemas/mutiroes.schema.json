@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mutirões (contrato do JornadaEngine.gs)",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "atualizado_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "mutiroes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "pattern": "^MT-\\d{2}$"
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "em_arrecadacao",
+              "financiado",
+              "concluido",
+              "encerrado"
+            ]
+          },
+          "categoria": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meta_financeira": {
+            "type": "number",
+            "minimum": 0
+          },
+          "arrecadado": {
+            "type": "number",
+            "minimum": 0
+          },
+          "meta_voluntarios": {
+            "type": "number",
+            "minimum": 0
+          },
+          "voluntarios_certificados": {
+            "type": "number",
+            "minimum": 0
+          },
+          "orcamento": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "valor": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "item",
+                "valor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "cartucho_gridmaster": {
+            "enum": [
+              "eletrica",
+              "hidraulica",
+              "renovaveis",
+              "pintura"
+            ]
+          },
+          "codigos_pmm": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(PF-\\d{2}|GM-(EL|HI|ER|PI)-\\d{2}|MT-\\d{2})$"
+            }
+          },
+          "pix_chave": {
+            "type": "string"
+          },
+          "materiais": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "url_checkin_pmm": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "url_apoio_form": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "codigo",
+          "titulo",
+          "local",
+          "status",
+          "categoria",
+          "meta_financeira",
+          "arrecadado",
+          "meta_voluntarios",
+          "voluntarios_certificados",
+          "orcamento",
+          "cartucho_gridmaster",
+          "codigos_pmm"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "atualizado_em",
+    "mutiroes"
+  ],
+  "additionalProperties": false
+}
