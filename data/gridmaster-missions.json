@@ -677,8 +677,8 @@
           "erro": "mat.inverteu_operacao"
         },
         {
-          "calculo": "P*(1-fd)",
-          "erro": "mat.usou_complemento"
+          "calculo": "P*fd*1.5",
+          "erro": "mat.fator_errado"
         },
         {
           "calculo": "P+fd",
@@ -726,7 +726,7 @@
         },
         "fp": {
           "min": 0.8,
-          "max": 1.0,
+          "max": 0.95,
           "passo": 0.05
         }
       },
@@ -910,8 +910,8 @@
           "erro": "mat.confundiu_mes_ano"
         },
         {
-          "calculo": "(econ*12)/inv",
-          "erro": "mat.inverteu_razao"
+          "calculo": "inv/(econ*6)",
+          "erro": "mat.fator_errado"
         },
         {
           "calculo": "inv/(econ*10)",
@@ -971,7 +971,7 @@
           "erro": "mat.inverteu_operacao"
         },
         {
-          "calculo": "n*area*0.5",
+          "calculo": "n*area*2",
           "erro": "mat.fator_errado"
         }
       ],
@@ -979,4 +979,4 @@
       "perguntaPares": "Por que sempre reservamos uma margem extra além da área exata das placas?"
     }
   ]
-}
+}  
