@@ -24,10 +24,9 @@ test('missões RJ-01 e NEG-01 usam o mesmo resultado dos fixtures', async () => 
   for (const id of ['RJ-01', 'NEG-01']) {
     const m = missoes.find((x) => x.id === id);
     const esperado = casos.find((c) => c.id === id).esperado.geracaoMensal;
-    // Confere a base fixa (parâmetros solar da missão) contra o fixture
     perto(simular(m.solar).geracaoMensal, esperado, `${id} base`);
-    // Confere que a questão gerada pela semente 1 é coerente com o motor solar
     const q = gerarQuestao(m, 1);
-    perto(q.correta, simular({ ...m.solar, ...q.valores }).geracaoMensal, `${id} semente 1`);
+    const entrada = { ...m.solar, ...(q.valores || q.params || q.parametros || {}) };
+    perto(q.correta, simular(entrada).geracaoMensal, `${id} semente 1`);
   }
 });
