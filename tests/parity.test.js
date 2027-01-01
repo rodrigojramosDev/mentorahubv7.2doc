@@ -22,6 +22,12 @@ test('missões RJ-01 e NEG-01 usam o mesmo resultado dos fixtures', async () => 
   const { gerarQuestao } = await import('../gridmaster/engine/missions.js');
   const { missoes } = JSON.parse(readFileSync(new URL('../data/gridmaster-missions.json', import.meta.url)));
   for (const id of ['RJ-01', 'NEG-01']) {
-    perto(gerarQuestao(missoes.find((m) => m.id === id), 1).correta, casos.find((c) => c.id === id).esperado.geracaoMensal, id);
+    const m = missoes.find((x) => x.id === id);
+    const esperado = casos.find((c) => c.id === id).esperado.geracaoMensal;
+    // Confere a base fixa (parâmetros solar da missão) contra o fixture
+    perto(simular(m.solar).geracaoMensal, esperado, `${id} base`);
+    // Confere que a questão gerada pela semente 1 é coerente com o motor solar
+    const q = gerarQuestao(m, 1);
+    perto(q.correta, simular({ ...m.solar, ...q.valores }).geracaoMensal, `${id} semente 1`);
   }
 });
