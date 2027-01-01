@@ -7,10 +7,10 @@
     "pintura": "Pintura e Acabamento"
   },
   "taxonomia": {
-    "seg": "Segurança (Atitude)",
-    "inst": "Instalação e equipamento",
-    "mat": "Matemática",
-    "diag": "Diagnóstico"
+    "seg.geral": "Segurança (Atitude)",
+    "inst.geral": "Instalação e equipamento",
+    "mat.geral": "Matemática",
+    "diag.geral": "Diagnóstico"
   },
   "missoes": [
     {
@@ -756,7 +756,7 @@
       "status": "rascunho_para_revisao_docente",
       "cartucho": "pintura",
       "titulo": "Preço de venda com BDI simples",
-      "pmm": "GM-OE-01",
+      "pmm": "GM-PI-02",
       "seguranca": {
         "pergunta": "Antes de fechar o orçamento e iniciar o serviço na obra, qual conduta é correta?",
         "opcoes": [
@@ -813,7 +813,7 @@
       "status": "rascunho_para_revisao_docente",
       "cartucho": "pintura",
       "titulo": "Volume de argamassa com perda",
-      "pmm": "GM-OE-02",
+      "pmm": "GM-PI-03",
       "seguranca": {
         "pergunta": "Ao preparar argamassa no canteiro, qual é a proteção mínima recomendada?",
         "opcoes": [
@@ -870,7 +870,7 @@
       "status": "rascunho_para_revisao_docente",
       "cartucho": "renovaveis",
       "titulo": "Payback simples do sistema FV",
-      "pmm": "GM-OR-01",
+      "pmm": "GM-ER-02",
       "seguranca": {
         "pergunta": "Ao apresentar o retorno financeiro ao cliente, qual postura técnica é correta?",
         "opcoes": [
@@ -927,7 +927,7 @@
       "status": "rascunho_para_revisao_docente",
       "cartucho": "renovaveis",
       "titulo": "Área mínima de telhado FV",
-      "pmm": "GM-OR-02",
+      "pmm": "GM-ER-03",
       "seguranca": {
         "pergunta": "Antes de distribuir os módulos sobre o telhado, o que deve ser avaliado?",
         "opcoes": [
