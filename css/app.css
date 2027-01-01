@@ -538,3 +538,7 @@ footer .f-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     border-radius: 8px;
   }
 }
+
+/* v7.3: Classes extraídas de estilos inline do index.html */
+.rcpt-seed { margin: 0; font-size: .72rem; }
+.atualizado { margin-top: 14px; }
