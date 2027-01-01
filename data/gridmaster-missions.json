@@ -677,7 +677,7 @@
           "erro": "mat.inverteu_operacao"
         },
         {
-          "calculo": "P*fd*1.5",
+          "calculo": "P*fd*0.5",
           "erro": "mat.fator_errado"
         },
         {
